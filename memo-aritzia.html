@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aritzia (TSX: ATZ) Investment Memo · Stuart Nikolov</title>
+<meta name="description" content="Aritzia is the best growth story in Canadian retail, but at C$118 the market already pays for most of it.">
+<meta property="og:title" content="Aritzia (TSX: ATZ) Investment Memo">
+<meta property="og:description" content="Aritzia is the best growth story in Canadian retail, but at C$118 the market already pays for most of it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='600' fill='%23f2f2f2' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { --bg:#f2f2f2; --ink:#0a0a0a; --ink-70:rgba(10,10,10,.72); --ink-50:rgba(10,10,10,.5); --grey:#737373; --grey-nav:#6b7280; --line:#e0e0e0; --white:#fff;
+  --font:"Figtree","Helvetica Neue",Arial,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace; color-scheme:light; }
+* { box-sizing:border-box; }
+html, body { margin:0; }
+body { background:var(--bg); color:var(--ink); font-family:var(--font); font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+main { max-width:670px; margin:0 auto; padding-inline:20px; padding-block:88px 160px; animation:in .55s cubic-bezier(.22,.8,.24,1) both; }
+@keyframes in { from { opacity:0; filter:blur(8px); transform:translateY(6px); } to { opacity:1; filter:none; transform:none; } }
+.kick { font-size:13px; color:var(--grey); margin:0 0 14px; }
+.kick a { color:inherit; }
+h1 { margin:0; font-size:30px; line-height:36px; font-weight:400; letter-spacing:-.01em; text-wrap:balance; }
+.lede { margin:14px 0 0; font-size:18px; line-height:1.5; color:var(--ink-50); }
+.body { margin-top:44px; }
+.body h2 { margin:46px 0 12px; font-size:18px; font-weight:500; letter-spacing:-.01em; }
+.body p, .body li { color:var(--ink-70); }
+.body p { margin:0 0 14px; }
+.body strong { color:var(--ink); font-weight:600; }
+.body ul, .body ol { margin:0 0 16px; padding-left:20px; display:grid; gap:6px; }
+.body a { color:var(--ink); text-underline-offset:3px; text-decoration-thickness:1px; }
+.tbl { overflow-x:auto; margin:6px 0 18px; background:var(--white); border-radius:14px; box-shadow:0 0 0 1px rgba(0,0,0,.04); }
+table { width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.4; font-variant-numeric:tabular-nums; }
+th { text-align:left; font-weight:500; color:var(--grey); font-size:12.5px; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:bottom; }
+td { padding:9px 12px; border-bottom:1px solid #efefef; color:var(--ink-70); vertical-align:top; }
+tr:last-child td { border-bottom:0; }
+td:first-child { color:var(--ink); }
+.eq { font-family:var(--mono); font-size:13px; background:var(--white); border-radius:12px; padding:14px 16px; margin:4px 0 18px; overflow-x:auto; white-space:nowrap; box-shadow:0 0 0 1px rgba(0,0,0,.04); }
+figure { margin:8px 0 22px; }
+figure .screen { border-radius:18px; padding:20px 20px 16px; background:var(--sbg); }
+figure svg { width:100%; height:auto; display:block; overflow:visible; }
+figcaption { margin-top:8px; font-size:12.5px; color:var(--grey); line-height:1.45; }
+.endnote { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; }
+.endnote span { color:var(--grey); }
+.endnote a { color:var(--ink); font-weight:500; text-decoration:none; }
+.endnote a:hover { text-decoration:underline; text-underline-offset:3px; }
+.backpill { position:fixed; right:32px; bottom:calc(32px + env(safe-area-inset-bottom,0px)); z-index:20; display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:999px;
+  background:rgba(0,0,0,.08); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset -2px 0 10px rgba(0,0,0,.1); font-size:14px; font-weight:500; color:var(--grey-nav); text-decoration:none; }
+.backpill:hover { color:var(--ink); }
+.backpill svg { width:13px; height:13px; }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px; border-radius:6px; }
+@media (max-width:640px) { h1 { font-size:26px; line-height:32px; } .backpill { right:16px; bottom:calc(20px + env(safe-area-inset-bottom,0px)); } }
+@media (prefers-reduced-motion:reduce) { main { animation:none; } }
+
+.screen { width: 100%; height: 100%; border-radius: 29px; overflow: hidden; background: var(--sbg); color: var(--sfg); display: flex; flex-direction: column; text-align: left; font-family: var(--font); }
+.s-atz { --sbg: #121314; --sfg: #f3f3f1; --smuted: #8d9196; --sgrid: #26282b; --sacc: #e3c27a; --ssoft: #3a3326; --sneg: #ff8a76; }
+.s-gta { --sbg: #ffffff; --sfg: #151515; --smuted: #767676; --sgrid: #ececec; --sacc: #217a55; --ssoft: #dcefe6; --sneg: #c8482f; }
+.s-rec { --sbg: #0f1b2d; --sfg: #eef3f8; --smuted: #8c9db3; --sgrid: #1f2f45; --sacc: #82c8ff; --ssoft: #20406a; --sneg: #ff8f7e; }
+.s-e90 { --sbg: #ffffff; --sfg: #151515; --smuted: #767676; --sgrid: #ececec; --sacc: #2563c9; --ssoft: #dde8fa; --sneg: #c8482f; }
+.s-m3  { --sbg: #17171b; --sfg: #f2f2f4; --smuted: #8f8f99; --sgrid: #29292f; --sacc: #ff9147; --ssoft: #3d2a1d; --sneg: #ff7a8a; }
+/* SVG roles, scoped to each palette */
+.g-grid { stroke: var(--sgrid); stroke-width: 1; }
+.g-axis { stroke: var(--smuted); stroke-width: 1; }
+.g-zero { stroke: var(--sfg); stroke-width: 1.25; }
+.t { fill: var(--smuted); font-family: var(--font); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.t-ink { fill: var(--sfg); font-family: var(--font); font-size: 13.5px; font-weight: 500; }
+.t-val { fill: var(--sfg); font-family: var(--font); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.t-acc { fill: var(--sacc); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.t-neg { fill: var(--sneg); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.t-bg { fill: var(--sbg); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.f-acc { fill: var(--sacc); } .f-soft { fill: var(--ssoft); } .f-neg { fill: var(--sneg); } .f-bg { fill: var(--sbg); } .f-ink { fill: var(--sfg); }
+.s-acc { stroke: var(--sacc); fill: none; } .s-neg { stroke: var(--sneg); fill: none; } .s-ink { stroke: var(--sfg); fill: none; } .s-muted { stroke: var(--smuted); fill: none; }
+.dash { stroke-dasharray: 4 4; }</style>
+</head>
+<body>
+<main>
+  <p class="kick">Memo · Sep 30, 2026 · <a href="index.html#about">Stuart Nikolov</a> · 6 min read</p>
+  <h1>Aritzia (TSX: ATZ) Investment Memo</h1>
+  <div class="body">
+<h2>Recommendation: HOLD, fair value C$113</h2>
+<p>Aritzia is the best growth story in Canadian retail, but at C$118 the market already pays for most of it. My blended DCF puts fair value at <strong>C$112.84 per share, 4% below the 28-Sep-2026 close</strong>, which is a HOLD under a +/-15% rating band.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2027E revenue (C$m)</td>
+<td>4,550</td>
+<td>4,750</td>
+<td>4,902</td>
+</tr>
+<tr>
+<td>FY2031E revenue (C$m)</td>
+<td>6,300</td>
+<td>8,293</td>
+<td>9,638</td>
+</tr>
+<tr>
+<td>FY2031E EBIT margin</td>
+<td>15.0%</td>
+<td>17.5%</td>
+<td>18.8%</td>
+</tr>
+<tr>
+<td>Blended DCF value (C$/share)</td>
+<td>68.68</td>
+<td>112.84</td>
+<td>144.83</td>
+</tr>
+<tr>
+<td>vs. C$118.00 price</td>
+<td>(41.8%)</td>
+<td>(4.4%)</td>
+<td>+22.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The skew is why I would not buy here: the bear case loses 42% while the bull case makes 23%. Weighting the scenarios 25/50/25 gives C$109.80.</p>
+<p>What would change the call: a price below about C$96 (15% under fair value), or proof that FY2028 growth holds above 20% with gross margin above 47%. The next checkpoints are Q2 FY2027 results in mid-October and the new long-term plan management promised for this fall.</p>
+<h2>Company snapshot</h2>
+<p>Aritzia is a Vancouver design house that sells its own women's apparel brands through 143 boutiques, its website and its app. It has no bank debt and funds its growth from operating cash flow. Market cap is about C$13.5bn at C$118.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>FY2026 (year to 1-Mar-2026)</th>
+<th>Q1 FY2027 (Mar-May 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Net revenue</td>
+<td>C$3.70bn, +35%</td>
+<td>C$951m, +43%</td>
+</tr>
+<tr>
+<td>Comparable sales growth</td>
+<td>26.5%</td>
+<td>35.1%</td>
+</tr>
+<tr>
+<td>US share of revenue</td>
+<td>61%</td>
+<td>67%</td>
+</tr>
+<tr>
+<td>Digital share of revenue</td>
+<td>35%</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td>44.9%</td>
+<td>50.3%</td>
+</tr>
+<tr>
+<td>Adj. EBITDA margin</td>
+<td>17.5%</td>
+<td>20.1%</td>
+</tr>
+<tr>
+<td>Net income</td>
+<td>C$382m</td>
+<td>C$117m</td>
+</tr>
+<tr>
+<td>Boutiques, end of period</td>
+<td>144</td>
+<td>143</td>
+</tr>
+</tbody>
+</table></div>
+<p>In July management raised FY2027 guidance to C$4.55-4.75bn of revenue (+23-28%) and a 19.5% Adj. EBITDA margin. My base case sits at the top of that range.</p>
+<h2>The debate: a 32% drawdown during record results</h2>
+<p>The stock is down 32% from its C$174.52 high even though every quarter since has beaten. Nothing broke in the business. The multiple compressed, from about 35x to 23x FY2027E adjusted EPS, as investors priced in slower consumer spending and tariff risk.</p>
+<p><strong>Bull case</strong></p>
+<ul>
+<li><strong>US runway.</strong> US revenue grew 54% in Q1 FY2027 and is now two-thirds of sales, from 76 US boutiques against 68 in Canada in a market with about eight times the population.</li>
+<li><strong>Margins are structural, not lucky.</strong> Adj. EBITDA margin rose from 9.3% in FY2024 to 17.5% in FY2026 on better initial markups, fewer markdowns and occupancy leverage.</li>
+<li><strong>Guidance is conservative.</strong> Management guided FY2026 to C$3.05-3.25bn and delivered C$3.70bn, 14% above the top end.</li>
+<li><strong>Weak loonie.</strong> USD/CAD is 1.42 against the 1.36 assumed in guidance, which lifts reported revenue on two-thirds of sales (US-dollar sourcing offsets part of it at the margin).</li>
+</ul>
+<p><strong>Bear case</strong></p>
+<ul>
+<li><strong>The price already assumes a lot.</strong> ATZ trades at 17.2x LTM EBITDA against a peer median of 7.7x. My base case needs 20% growth in FY2028, fading to 11% in FY2031, just to get near C$118.</li>
+<li><strong>Tariffs.</strong> New US tariffs and the end of the de minimis exemption cost about 260 bps of margin in FY2026.</li>
+<li><strong>Tough comparisons.</strong> FY2028 laps a year of 28%+ growth. A 35% comp is not a run rate.</li>
+<li><strong>High beta.</strong> At 1.73 the stock falls harder than the market when consumer sentiment turns.</li>
+<li><strong>Fashion risk.</strong> One weak season shows up fast in markdowns: gross margin was 38.5% as recently as FY2024.</li>
+</ul>
+<h2>Valuation</h2>
+<p>Three lenses give three answers: plain peer multiples say C$42-59, growth-adjusted multiples say C$118-147, and the DCF centres on C$113.</p>
+<figure><div class="screen s-atz"><svg viewBox="0 0 520 230" role="img" aria-label="Value per share estimates vs. price C$118.00">
+              <line class="g-grid" x1="180" y1="18" x2="180" y2="188"/><line class="g-grid" x1="244" y1="18" x2="244" y2="188"/><line class="g-grid" x1="308" y1="18" x2="308" y2="188"/><line class="g-grid" x1="372" y1="18" x2="372" y2="188"/><line class="g-grid" x1="436" y1="18" x2="436" y2="188"/><line class="g-grid" x1="500" y1="18" x2="500" y2="188"/>
+              <line class="g-axis" x1="180" y1="188" x2="500" y2="188"/>
+              <text class="t" x="180" y="208" text-anchor="middle">60</text><text class="t" x="244" y="208" text-anchor="middle">80</text><text class="t" x="308" y="208" text-anchor="middle">100</text><text class="t" x="372" y="208" text-anchor="middle">120</text><text class="t" x="436" y="208" text-anchor="middle">140</text><text class="t" x="500" y="208" text-anchor="middle">160</text>
+              <text class="t-ink" x="0" y="48">Bear to bull</text>
+              <rect class="f-soft" x="207.8" y="32" width="243.5" height="22" rx="3"/>
+              <rect class="f-acc" x="347.6" y="29" width="3" height="28"/>
+              <text class="t" x="207.8" y="25" text-anchor="middle">68.68</text><text class="t" x="451.3" y="25" text-anchor="middle">144.83</text>
+              <text class="t-ink" x="0" y="91">DCF, perpetuity</text>
+              <circle class="f-acc" cx="329.8" cy="86" r="6"/><text class="t-val" x="318" y="91" text-anchor="end">106.80</text>
+              <text class="t-ink" x="0" y="126">DCF, exit multiple</text>
+              <circle class="f-acc" cx="368.4" cy="121" r="6"/><text class="t-val" x="380" y="126">118.89</text>
+              <text class="t-ink" x="0" y="161">Probability-weighted</text>
+              <circle class="f-acc" cx="339.4" cy="156" r="6"/><text class="t-val" x="327" y="161" text-anchor="end">109.80</text>
+              <line class="s-neg dash" x1="365.6" y1="66" x2="365.6" y2="188" stroke-width="1.5"/>
+              <text class="t-neg" x="373" y="78">Price 118.00</text>
+              <text class="t-acc" x="344" y="72" text-anchor="end">Base 112.84</text>
+            </svg></div><figcaption>Value per share by method vs. the C$118.00 price, 28 Sep 2026. Bear to bull bar shows the scenario range.</figcaption></figure>
+<p><strong>DCF (the anchor).</strong> A two-stage, ten-year unlevered DCF: FY2027-31 come from the integrated three-statement model, then growth fades to 3% by FY2036. WACC is 10.9% (risk-free 3.96%, equity risk premium 5.0%, beta 1.38, the average of Aritzia's Blume-adjusted 1.49 and the peer median 1.28). Leases are treated as an operating cost and stock compensation as a real expense. The perpetuity method gives C$106.80 and a 9.0x exit multiple gives C$118.89; terminal value is 56-61% of EV. Justifying C$118 on the perpetuity method takes a WACC near 10.4% with 3.5% terminal growth.</p>
+<p><strong>Comps (the cross-check).</strong> Aritzia trades at about double peer multiples, but it is growing roughly five times faster. On a growth-adjusted basis it is cheaper than the peer median.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Multiple</th>
+<th>Aritzia</th>
+<th>Peer median</th>
+<th>Premium / (discount)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EV / LTM EBITDA</td>
+<td>17.2x</td>
+<td>7.7x</td>
+<td>+124%</td>
+</tr>
+<tr>
+<td>Forward P/E</td>
+<td>23.4x</td>
+<td>11.5x</td>
+<td>+104%</td>
+</tr>
+<tr>
+<td>Revenue growth, 3-yr forecast</td>
+<td>21.3%</td>
+<td>4.4%</td>
+<td></td>
+</tr>
+<tr>
+<td>PEG (P/E / EPS growth)</td>
+<td>0.70</td>
+<td>0.81</td>
+<td>(14%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Peers: Lululemon, Abercrombie &amp; Fitch, Urban Outfitters, Gap, American Eagle, On Holding, Deckers, Birkenstock and Canada Goose. Plain multiples only matter if Aritzia's growth collapses to peer levels, which is roughly what the bear case assumes.</p>
+<h2>Risks and catalysts</h2>
+<p>The biggest upside risk to a HOLD is another guidance raise in October; the biggest downside risk is a US consumer slowdown, which the bear case prices at C$69.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Timing</th>
+<th>What to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q2 FY2027 results</td>
+<td>Mid-October 2026</td>
+<td>Revenue vs the C$1.100-1.125bn guide; gross margin up 250-300 bps</td>
+</tr>
+<tr>
+<td>New long-term strategic plan</td>
+<td>Fall 2026</td>
+<td>Revenue and margin targets beyond FY2027</td>
+</tr>
+<tr>
+<td>Holiday quarter (Q4 FY2027)</td>
+<td>Dec 2026 to Feb 2027</td>
+<td>Markdown rate and inventory growth vs sales growth</td>
+</tr>
+<tr>
+<td>US tariffs on apparel</td>
+<td>Ongoing</td>
+<td>Any change in rates on Aritzia's Asian sourcing</td>
+</tr>
+<tr>
+<td>USD/CAD</td>
+<td>Ongoing</td>
+<td>Every move shifts reported revenue on two-thirds of sales</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Illustrative M&amp;A: Aritzia buys Canada Goose</h2>
+<p>The deal is about 13% accretive to FY2028E EPS, but the accretion comes from cheap debt and a P/E gap, not from strategy. I would pass at this price.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offer price</td>
+<td>C$14.77 per share, a 35% premium to C$10.94 (US$7.71 at 1.4188)</td>
+</tr>
+<tr>
+<td>Equity purchase price</td>
+<td>C$1,462m</td>
+</tr>
+<tr>
+<td>Enterprise value</td>
+<td>C$1,471m, 8.1x FY2027E Adj. EBIT</td>
+</tr>
+<tr>
+<td>Funding</td>
+<td>C$258m of target cash, C$400m of Aritzia cash, C$1,250m of new debt at 6.0%</td>
+</tr>
+<tr>
+<td>Pro forma leverage</td>
+<td>1.1x new debt to combined FY2027E EBITDA</td>
+</tr>
+<tr>
+<td>Cost synergies</td>
+<td>2% of target revenue, about C$33m run-rate</td>
+</tr>
+<tr>
+<td>EPS accretion</td>
+<td>+10.7% FY2027E, +13.0% FY2028E</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it screens well.</strong> Aritzia trades at about 23x earnings and would buy Canada Goose earnings at about 11x, funded with debt costing 4.4% after tax. That arbitrage makes almost any price accretive: even a 45% premium with zero synergies is still +8.4%.</p>
+<p><strong>Why I would pass.</strong></p>
+<ul>
+<li><strong>It dilutes the growth story.</strong> Canada Goose guides to low-single-digit growth against Aritzia's 20%+, and Aritzia's multiple rests on growth.</li>
+<li><strong>Poor fit.</strong> A different customer, heavy winter seasonality (a C$104m operating loss in Q1 FY2027) and big exposure to China.</li>
+<li><strong>Control.</strong> Bain Capital and CEO Dani Reiss control the vote. Bain reportedly drew bids of about US$1.35-1.4bn in 2025; this offer is about US$1.03bn of equity, so a real deal needs a much higher premium.</li>
+</ul>
+<p>The one strategic argument for it: most Canada Goose product is made in Canada, which could give Aritzia USMCA-compliant capacity against US tariffs. Proposed US tariffs on Canadian-origin apparel would weaken even that.</p>
+<h2>Notes and sources</h2>
+<p>Figures are in C$ unless noted. Aritzia's fiscal year ends on the Sunday closest to the end of February (FY2027 = 52 weeks to 28-Feb-2027). Prices are as of 28-29 Sep 2026; the valuation date is 30 Sep 2026, so only the remaining 41% of FY2027 cash flow is counted. Every assumption, with its source, is in the accompanying Excel model. This is a student portfolio piece, not investment advice.</p>
+<ul>
+<li>Aritzia filings: <a target="_blank" rel="noopener" href="https://investors.aritzia.com/investor-news/press-release-details/2026/Aritzia-Reports-Fourth-Quarter-and-Fiscal-2026-Financial-Results/default.aspx">Q4 and Fiscal 2026 results</a>, <a target="_blank" rel="noopener" href="https://investors.aritzia.com/investor-news/press-release-details/2026/Aritzia-Reports-First-Quarter-Fiscal-2027-Financial-Results/default.aspx">Q1 Fiscal 2027 results</a>, <a target="_blank" rel="noopener" href="https://investors.aritzia.com/investor-news/press-release-details/2025/Aritzia-Reports-Fourth-Quarter-and-Fiscal-2025-Financial-Results/default.aspx">Q4 and Fiscal 2025 results</a></li>
+<li>Aritzia market data: <a target="_blank" rel="noopener" href="https://money.tmx.com/en/quote/ATZ">TMX Money quote</a>, <a target="_blank" rel="noopener" href="https://stockanalysis.com/quote/tsx/ATZ/statistics/">S&amp;P Global statistics via stockanalysis.com</a>, <a target="_blank" rel="noopener" href="https://www.investing.com/equities/aritzia-inc">Investing.com quote (52-week range)</a>, <a target="_blank" rel="noopener" href="https://finance.yahoo.com/news/aritzia-reports-record-revenue-fourth-185602076.html">US boutique count (Canadian Press)</a></li>
+<li>Peer statistics (S&amp;P Global via stockanalysis.com): <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/lulu/statistics/">Lululemon</a>, <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/anf/statistics/">Abercrombie &amp; Fitch</a>, <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/urbn/statistics/">Urban Outfitters</a>, <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/gap/statistics/">Gap</a>, <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/aeo/statistics/">American Eagle</a>, <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/onon/statistics/">On Holding</a>, <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/deck/statistics/">Deckers</a>, <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/birk/statistics/">Birkenstock</a>, <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/goos/statistics/">Canada Goose</a></li>
+<li>Canada Goose: <a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/1690511/000169051126000010/exhibit991q42026.htm">Q4 and Fiscal 2026 results</a>, <a target="_blank" rel="noopener" href="https://investor.canadagoose.com/news/news-details/2026/Canada-Goose-Reports-First-Quarter-Fiscal-2027-Results/default.aspx">Q1 Fiscal 2027 results</a>, <a target="_blank" rel="noopener" href="https://www.theglobeandmail.com/business/article-canada-goose-bids-private-valuation-report/">2025 take-private bids (Globe and Mail)</a>, <a target="_blank" rel="noopener" href="https://finance.yahoo.com/news/canada-goose-goes-sale-buy-174444173.html">Canadian manufacturing share (Barchart)</a>, <a target="_blank" rel="noopener" href="https://www.sgieurope.com/financial-results/canada-goose-wholesale-swings-to-profit/122477.article">proposed US tariffs on Canadian-origin apparel (SGI Europe)</a></li>
+<li>Rates: <a target="_blank" rel="noopener" href="https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/">Bank of Canada bond yields</a>, <a target="_blank" rel="noopener" href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/">Bank of Canada exchange rates</a></li>
+</ul>
+  </div>
+  <div class="endnote"><span>This is a student portfolio piece, not investment advice.</span><a href="index.html#aritzia">See the Aritzia valuation project →</a></div>
+  <div class="endnote" style="border-top:0;margin-top:8px;padding-top:0"><span>Next memo</span><a href="memo-gta-housing.html">GTA Housing Price Outlook 2026-2029 →</a></div>
+</main>
+<a class="backpill" href="index.html#aritzia"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H2.5M6.5 3 2.5 7l4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to project</a>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA Housing Price Outlook 2026-2029 · Stuart Nikolov</title>
+<meta name="description" content="Greater Toronto home prices are likely to keep falling into early 2028 before a modest recovery.">
+<meta property="og:title" content="GTA Housing Price Outlook 2026-2029">
+<meta property="og:description" content="Greater Toronto home prices are likely to keep falling into early 2028 before a modest recovery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='600' fill='%23f2f2f2' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { --bg:#f2f2f2; --ink:#0a0a0a; --ink-70:rgba(10,10,10,.72); --ink-50:rgba(10,10,10,.5); --grey:#737373; --grey-nav:#6b7280; --line:#e0e0e0; --white:#fff;
+  --font:"Figtree","Helvetica Neue",Arial,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace; color-scheme:light; }
+* { box-sizing:border-box; }
+html, body { margin:0; }
+body { background:var(--bg); color:var(--ink); font-family:var(--font); font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+main { max-width:670px; margin:0 auto; padding-inline:20px; padding-block:88px 160px; animation:in .55s cubic-bezier(.22,.8,.24,1) both; }
+@keyframes in { from { opacity:0; filter:blur(8px); transform:translateY(6px); } to { opacity:1; filter:none; transform:none; } }
+.kick { font-size:13px; color:var(--grey); margin:0 0 14px; }
+.kick a { color:inherit; }
+h1 { margin:0; font-size:30px; line-height:36px; font-weight:400; letter-spacing:-.01em; text-wrap:balance; }
+.lede { margin:14px 0 0; font-size:18px; line-height:1.5; color:var(--ink-50); }
+.body { margin-top:44px; }
+.body h2 { margin:46px 0 12px; font-size:18px; font-weight:500; letter-spacing:-.01em; }
+.body p, .body li { color:var(--ink-70); }
+.body p { margin:0 0 14px; }
+.body strong { color:var(--ink); font-weight:600; }
+.body ul, .body ol { margin:0 0 16px; padding-left:20px; display:grid; gap:6px; }
+.body a { color:var(--ink); text-underline-offset:3px; text-decoration-thickness:1px; }
+.tbl { overflow-x:auto; margin:6px 0 18px; background:var(--white); border-radius:14px; box-shadow:0 0 0 1px rgba(0,0,0,.04); }
+table { width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.4; font-variant-numeric:tabular-nums; }
+th { text-align:left; font-weight:500; color:var(--grey); font-size:12.5px; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:bottom; }
+td { padding:9px 12px; border-bottom:1px solid #efefef; color:var(--ink-70); vertical-align:top; }
+tr:last-child td { border-bottom:0; }
+td:first-child { color:var(--ink); }
+.eq { font-family:var(--mono); font-size:13px; background:var(--white); border-radius:12px; padding:14px 16px; margin:4px 0 18px; overflow-x:auto; white-space:nowrap; box-shadow:0 0 0 1px rgba(0,0,0,.04); }
+figure { margin:8px 0 22px; }
+figure .screen { border-radius:18px; padding:20px 20px 16px; background:var(--sbg); }
+figure svg { width:100%; height:auto; display:block; overflow:visible; }
+figcaption { margin-top:8px; font-size:12.5px; color:var(--grey); line-height:1.45; }
+.endnote { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; }
+.endnote span { color:var(--grey); }
+.endnote a { color:var(--ink); font-weight:500; text-decoration:none; }
+.endnote a:hover { text-decoration:underline; text-underline-offset:3px; }
+.backpill { position:fixed; right:32px; bottom:calc(32px + env(safe-area-inset-bottom,0px)); z-index:20; display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:999px;
+  background:rgba(0,0,0,.08); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset -2px 0 10px rgba(0,0,0,.1); font-size:14px; font-weight:500; color:var(--grey-nav); text-decoration:none; }
+.backpill:hover { color:var(--ink); }
+.backpill svg { width:13px; height:13px; }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px; border-radius:6px; }
+@media (max-width:640px) { h1 { font-size:26px; line-height:32px; } .backpill { right:16px; bottom:calc(20px + env(safe-area-inset-bottom,0px)); } }
+@media (prefers-reduced-motion:reduce) { main { animation:none; } }
+
+.screen { width: 100%; height: 100%; border-radius: 29px; overflow: hidden; background: var(--sbg); color: var(--sfg); display: flex; flex-direction: column; text-align: left; font-family: var(--font); }
+.s-atz { --sbg: #121314; --sfg: #f3f3f1; --smuted: #8d9196; --sgrid: #26282b; --sacc: #e3c27a; --ssoft: #3a3326; --sneg: #ff8a76; }
+.s-gta { --sbg: #ffffff; --sfg: #151515; --smuted: #767676; --sgrid: #ececec; --sacc: #217a55; --ssoft: #dcefe6; --sneg: #c8482f; }
+.s-rec { --sbg: #0f1b2d; --sfg: #eef3f8; --smuted: #8c9db3; --sgrid: #1f2f45; --sacc: #82c8ff; --ssoft: #20406a; --sneg: #ff8f7e; }
+.s-e90 { --sbg: #ffffff; --sfg: #151515; --smuted: #767676; --sgrid: #ececec; --sacc: #2563c9; --ssoft: #dde8fa; --sneg: #c8482f; }
+.s-m3  { --sbg: #17171b; --sfg: #f2f2f4; --smuted: #8f8f99; --sgrid: #29292f; --sacc: #ff9147; --ssoft: #3d2a1d; --sneg: #ff7a8a; }
+/* SVG roles, scoped to each palette */
+.g-grid { stroke: var(--sgrid); stroke-width: 1; }
+.g-axis { stroke: var(--smuted); stroke-width: 1; }
+.g-zero { stroke: var(--sfg); stroke-width: 1.25; }
+.t { fill: var(--smuted); font-family: var(--font); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.t-ink { fill: var(--sfg); font-family: var(--font); font-size: 13.5px; font-weight: 500; }
+.t-val { fill: var(--sfg); font-family: var(--font); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.t-acc { fill: var(--sacc); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.t-neg { fill: var(--sneg); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.t-bg { fill: var(--sbg); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.f-acc { fill: var(--sacc); } .f-soft { fill: var(--ssoft); } .f-neg { fill: var(--sneg); } .f-bg { fill: var(--sbg); } .f-ink { fill: var(--sfg); }
+.s-acc { stroke: var(--sacc); fill: none; } .s-neg { stroke: var(--sneg); fill: none; } .s-ink { stroke: var(--sfg); fill: none; } .s-muted { stroke: var(--smuted); fill: none; }
+.dash { stroke-dasharray: 4 4; }</style>
+</head>
+<body>
+<main>
+  <p class="kick">Memo · Oct 1, 2026 · <a href="index.html#about">Stuart Nikolov</a> · 5 min read</p>
+  <h1>GTA Housing Price Outlook 2026-2029</h1>
+  <div class="body">
+<p>Greater Toronto home prices are likely to keep falling into early 2028 before a modest recovery: the Base case puts the MLS benchmark at about $869K at the trough and $899K by late 2029, 3% below today and about 30% below the 2022 peak.</p>
+<h2>Outlook</h2>
+<p>All three scenarios fall through 2027. They split on whether rates and immigration recover. Prices are the CREA MLS composite benchmark for Greater Toronto, seasonally adjusted; the latest actual is $929,133 (2026Q2).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>2027 avg</th>
+<th>2028 avg</th>
+<th>2029Q4</th>
+<th>vs 2026Q2</th>
+<th>Trough (quarter)</th>
+<th>Real change to 2029Q4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>$856,756</td>
+<td>$829,740</td>
+<td>$840,241</td>
+<td>-9.6%</td>
+<td>$828,470 (2028Q3)</td>
+<td>-17.3%</td>
+</tr>
+<tr>
+<td><strong>Base</strong></td>
+<td><strong>$876,520</strong></td>
+<td><strong>$872,564</strong></td>
+<td><strong>$899,252</strong></td>
+<td><strong>-3.2%</strong></td>
+<td><strong>$868,624 (2028Q1)</strong></td>
+<td><strong>-10.3%</strong></td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$899,075</td>
+<td>$921,343</td>
+<td>$968,934</td>
+<td>+4.3%</td>
+<td>$895,503 (2027Q2)</td>
+<td>-2.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>In every case, payment-to-income ends 2029 near 47%: still above its 2005-2026 average of 43.6%, but far below the 70.5% peak in 2022Q1.</p>
+<h2>Price path</h2>
+<figure><div class="screen s-gta"><svg viewBox="0 0 560 232" role="img" aria-label="Bull, base and bear price paths to 2029Q4">
+              <line class="g-grid" x1="50" y1="20" x2="480" y2="20"/><line class="g-grid" x1="50" y1="65" x2="480" y2="65"/><line class="g-grid" x1="50" y1="110" x2="480" y2="110"/><line class="g-grid" x1="50" y1="155" x2="480" y2="155"/>
+              <line class="g-axis" x1="50" y1="200" x2="480" y2="200"/>
+              <text class="t" x="42" y="24" text-anchor="end">1,000</text><text class="t" x="42" y="69" text-anchor="end">950</text><text class="t" x="42" y="114" text-anchor="end">900</text><text class="t" x="42" y="159" text-anchor="end">850</text><text class="t" x="42" y="204" text-anchor="end">800</text>
+              <text class="t" x="50" y="222" text-anchor="middle">Q2 '26</text><text class="t" x="111.4" y="222" text-anchor="middle">Q4 '26</text><text class="t" x="234.3" y="222" text-anchor="middle">Q4 '27</text><text class="t" x="357.1" y="222" text-anchor="middle">Q4 '28</text><text class="t" x="480" y="222" text-anchor="middle">Q4 '29</text>
+              <polyline class="s-muted" stroke-width="2" points="50,83.9 172.9,113.6 480,47.9"/>
+              <polyline class="s-neg" stroke-width="2" points="50,83.9 326.4,174.8 480,164"/>
+              <polyline class="s-acc" stroke-width="3" points="50,83.9 265,137.9 480,110.9"/>
+              <circle class="f-bg s-acc" stroke-width="2.5" cx="265" cy="137.9" r="4"/>
+              <circle class="f-ink" cx="50" cy="83.9" r="4.5"/>
+              <text class="t-val" x="58" y="74">929</text>
+              <text class="t" x="488" y="52">Bull 969</text><text class="t-acc" x="488" y="115">Base 899</text><text class="t-neg" x="488" y="168">Bear 840</text>
+            </svg></div><figcaption>CREA MLS composite benchmark, Greater Toronto ($K). Lines join each scenario&#x27;s start, trough and 2029Q4 values.</figcaption></figure>
+<p>The paths separate in 2027, when the population and rate assumptions diverge. None returns to 2024 levels by 2029.</p>
+<h2>What drives GTA prices</h2>
+<p>Affordability is the anchor. When the mortgage payment on a benchmark home takes more of median income than usual, prices fall until it normalizes. It sits at 51.5% today against a 43.6% long-run average, so the pull is still downward.</p>
+<ul>
+<li><strong>Affordability gap (strongest effect).</strong> Each 10 pp of payment-to-income above normal lowers real prices about 0.6% a quarter (t = -3.0).</li>
+<li><strong>Rates.</strong> Rate changes bite with about a six-month lag. The model's +100 bp response is -3% after one year and -5% after two.</li>
+<li><strong>Momentum.</strong> About half of each quarter's price move carries into the next (t = 4.8). That's why corrections run for years rather than quarters.</li>
+<li><strong>Supply and demand: real, but not measurable here.</strong> In every specification, annual and quarterly, the gap between population growth and completions came out zero or with the wrong sign. The biggest demand shock in the sample (+518,000 people in 2023-24, mostly temporary residents who rent) landed just as rates rose about 2.5 pp, so the data can't separate the two. The model imposes the literature's central estimate instead: a 1% household shortfall adds about 2% to prices.</li>
+</ul>
+<p>The near-term supply-demand picture is bearish. Ontario's Finance Ministry projects the GTA population to fall 2.3% in 2026 and 0.7% in 2027 as non-permanent residents leave. Meanwhile 91,584 units remain under construction from the 2021-23 starts boom. Excluding that oversupply would lift the Base 2029 price by about $49K.</p>
+<h2>Scenario assumptions</h2>
+<p>The Base case follows current bond yields and the Ontario Finance Ministry's population projection. Bear and Bull move all drivers together in a consistent direction.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Bear</th>
+<th>Base</th>
+<th>Bull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5-yr GoC yield, 2027 / 2028 / 2029</td>
+<td>4.10% / 4.00% / 3.90%</td>
+<td>3.50% / 3.40% / 3.40%</td>
+<td>2.80% / 2.80% / 2.90%</td>
+</tr>
+<tr>
+<td>Population growth, years to July 2027 / 28 / 29</td>
+<td>-1.5% / -0.3% / +0.2%</td>
+<td>-0.7% / +0.3% / +0.5%</td>
+<td>0.0% / +0.8% / +1.0%</td>
+</tr>
+<tr>
+<td>Completions 2027 / 2028 / 2029 (units)</td>
+<td>30,000 / 28,000 / 24,000</td>
+<td>26,000 / 24,000 / 21,000</td>
+<td>22,000 / 20,000 / 18,000</td>
+</tr>
+<tr>
+<td>Nominal income growth</td>
+<td>1.5%</td>
+<td>2.5%</td>
+<td>3.5%</td>
+</tr>
+<tr>
+<td>Toronto CPI inflation</td>
+<td>2.6%</td>
+<td>2.2%</td>
+<td>2.0%</td>
+</tr>
+<tr>
+<td>Story</td>
+<td>Tariff-driven inflation keeps yields up; temporary-resident outflow deepens; condo pipeline delivers into a weak market</td>
+<td>Slow thaw: yields near today's 3.3-3.7%, population dips then recovers, completions drift down after the starts collapse</td>
+<td>Rate relief, immigration stabilizes, cancelled projects tighten supply</td>
+</tr>
+</tbody>
+</table></div>
+<p>The mortgage rate in the model is the 5-year GoC yield plus 1.6 pp. The bank-posted 5-year rate sat at 4.79% from 2020 through early 2022 while rates actually paid nearly tripled, so it misses the cycle.</p>
+<p><strong>Sensitivity (Base, 2029Q4):</strong> each 0.5 pp on the yield path moves the price about 3.4% ($31K). Each 0.5 pp per year of population growth moves it about 2.2% ($20K).</p>
+<h2>Model and validation</h2>
+<p>The price equation is estimated on 78 quarters (2007Q1-2026Q2) of real MLS HPI growth. It uses OLS with Newey-West standard errors; R-squared is 0.42.</p>
+<div class="eq">g<sub>t</sub> = α + β (PTI<sub>t−1</sub> − PTI*) + Σ<sub>k=0..3</sub> γ<sub>k</sub> Δr<sub>t−k</sub> + ρ g<sub>t−1</sub> + λ ED<sub>t</sub></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Coefficient</th>
+<th>t-stat</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Payment-to-income gap, t-1 (beta)</td>
+<td>-6.31</td>
+<td>-3.0</td>
+<td>Estimated</td>
+</tr>
+<tr>
+<td>Rate change, t to t-3 (gamma, sum)</td>
+<td>-1.28</td>
+<td>-0.3 to -1.2</td>
+<td>Estimated</td>
+</tr>
+<tr>
+<td>Momentum (rho)</td>
+<td>0.53</td>
+<td>4.8</td>
+<td>Estimated</td>
+</tr>
+<tr>
+<td>Excess household demand (lambda)</td>
+<td>0.24</td>
+<td>n/a</td>
+<td>Calibrated: demand elasticity -0.5</td>
+</tr>
+<tr>
+<td>Excess household demand, freely estimated</td>
+<td>-0.07</td>
+<td>-0.2</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rate check against the Bank of Canada.</strong> A +100 bp shock lowers prices 3.3% after four quarters and 5.1% after eight. The Bank's IV-SVAR estimate is 5% and 10% (<a target="_blank" rel="noopener" href="https://www.bankofcanada.ca/wp-content/uploads/2026/02/sap2026-2.pdf">Rao &amp; Wang, 2026</a>). The model is conservative on rates, so the Bear and Bull spreads are probably too narrow.</p>
+<p><strong>Backtest.</strong> A dynamic simulation over 2022Q1-2026Q2 uses actual rates, population, completions and incomes, but lets the model generate its own prices. Mean absolute error is 5.5%. It tracks 2023-24 within 1-4% but misses the speed of the 2022 drop (-16% in four quarters). By 2026 it runs 7-8% above actual, as trade uncertainty and the condo-investor pullback hit demand beyond what the drivers explain.</p>
+<h2>Limitations</h2>
+<ul>
+<li><strong>Short sample.</strong> About 80 quarters and essentially one full rate cycle; coefficients will move as data arrives.</li>
+<li><strong>Affordability anchor.</strong> PTI* is the 2005-2026 average. Because rates trended down for decades, a structurally higher anchor (for example, the post-2016 average) would make every scenario less bearish.</li>
+<li><strong>Calibrated supply channel.</strong> The supply-demand sensitivity comes from the literature, not this data. Across the elasticity range (-0.3 to -0.7), the Base 2029 price spans $871K to $913K.</li>
+<li><strong>Geography mismatch.</strong> Population and completions cover the Toronto CMA; prices cover CREA's Greater Toronto area.</li>
+<li><strong>No sentiment channel.</strong> The model misses confidence shocks, such as the 2022 rush to sell and the 2025-26 trade uncertainty. That makes its near-term path too optimistic: its 2026Q3 estimate sits about 2% below the July-August actual, but its 2025-26 backtest ran 7-8% high.</li>
+</ul>
+<h2>Sources</h2>
+<p>The live Excel model (change the inputs and all three scenarios recalculate) and the Python notebook with its data are available on request.</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.crea.ca/housing-market-stats/mls-home-price-index/hpi-tool/">CREA MLS Home Price Index</a>, Greater Toronto, Sept 2026 release</li>
+<li><a target="_blank" rel="noopener" href="https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/csv?start_date=2004-01-01">Bank of Canada Valet API</a>: 5-yr GoC benchmark yield</li>
+<li>Statistics Canada tables <a target="_blank" rel="noopener" href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801">17-10-0148</a> (population), 17-10-0149 (components), 18-10-0004 (CPI), 11-10-0191 (income), 14-10-0459 (unemployment) and <a target="_blank" rel="noopener" href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015401">34-10-0154</a> (CMHC starts and completions)</li>
+<li><a target="_blank" rel="noopener" href="https://data.ontario.ca/dataset/population-projections">Ontario Ministry of Finance population projections, 2025-2051</a> (Summer 2026)</li>
+<li><a target="_blank" rel="noopener" href="https://www03.cmhc-schl.gc.ca/hmip-pimh/en/Dashboard/Print?geographyId=2270">CMHC Housing Information Highlights, Toronto CMA</a>: units under construction</li>
+<li><a target="_blank" rel="noopener" href="https://trreb.ca/wp-content/files/market-stats/market-watch/mw2608.pdf">TRREB Market Watch, August 2026</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.bankofcanada.ca/wp-content/uploads/2026/02/sap2026-2.pdf">Rao &amp; Wang (2026), Bank of Canada Staff Analytical Paper 2026-2</a></li>
+</ul>
+  </div>
+  <div class="endnote"><span>This is a student portfolio piece, not investment advice.</span><a href="index.html#gta-housing">See the GTA housing outlook project →</a></div>
+  <div class="endnote" style="border-top:0;margin-top:8px;padding-top:0"><span>Next memo</span><a href="memo-recession.html">Canada Recession Risk: A Yield Curve Model →</a></div>
+</main>
+<a class="backpill" href="index.html#gta-housing"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H2.5M6.5 3 2.5 7l4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to project</a>
+</body>
+</html>

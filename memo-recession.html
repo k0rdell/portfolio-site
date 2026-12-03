@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canada Recession Risk: A Yield Curve Model · Stuart Nikolov</title>
+<meta name="description" content="There is about a 5% chance a Canadian recession starts by August 2027, roughly half the historical base rate.">
+<meta property="og:title" content="Canada Recession Risk: A Yield Curve Model">
+<meta property="og:description" content="There is about a 5% chance a Canadian recession starts by August 2027, roughly half the historical base rate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='600' fill='%23f2f2f2' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { --bg:#f2f2f2; --ink:#0a0a0a; --ink-70:rgba(10,10,10,.72); --ink-50:rgba(10,10,10,.5); --grey:#737373; --grey-nav:#6b7280; --line:#e0e0e0; --white:#fff;
+  --font:"Figtree","Helvetica Neue",Arial,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace; color-scheme:light; }
+* { box-sizing:border-box; }
+html, body { margin:0; }
+body { background:var(--bg); color:var(--ink); font-family:var(--font); font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+main { max-width:670px; margin:0 auto; padding-inline:20px; padding-block:88px 160px; animation:in .55s cubic-bezier(.22,.8,.24,1) both; }
+@keyframes in { from { opacity:0; filter:blur(8px); transform:translateY(6px); } to { opacity:1; filter:none; transform:none; } }
+.kick { font-size:13px; color:var(--grey); margin:0 0 14px; }
+.kick a { color:inherit; }
+h1 { margin:0; font-size:30px; line-height:36px; font-weight:400; letter-spacing:-.01em; text-wrap:balance; }
+.lede { margin:14px 0 0; font-size:18px; line-height:1.5; color:var(--ink-50); }
+.body { margin-top:44px; }
+.body h2 { margin:46px 0 12px; font-size:18px; font-weight:500; letter-spacing:-.01em; }
+.body p, .body li { color:var(--ink-70); }
+.body p { margin:0 0 14px; }
+.body strong { color:var(--ink); font-weight:600; }
+.body ul, .body ol { margin:0 0 16px; padding-left:20px; display:grid; gap:6px; }
+.body a { color:var(--ink); text-underline-offset:3px; text-decoration-thickness:1px; }
+.tbl { overflow-x:auto; margin:6px 0 18px; background:var(--white); border-radius:14px; box-shadow:0 0 0 1px rgba(0,0,0,.04); }
+table { width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.4; font-variant-numeric:tabular-nums; }
+th { text-align:left; font-weight:500; color:var(--grey); font-size:12.5px; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:bottom; }
+td { padding:9px 12px; border-bottom:1px solid #efefef; color:var(--ink-70); vertical-align:top; }
+tr:last-child td { border-bottom:0; }
+td:first-child { color:var(--ink); }
+.eq { font-family:var(--mono); font-size:13px; background:var(--white); border-radius:12px; padding:14px 16px; margin:4px 0 18px; overflow-x:auto; white-space:nowrap; box-shadow:0 0 0 1px rgba(0,0,0,.04); }
+figure { margin:8px 0 22px; }
+figure .screen { border-radius:18px; padding:20px 20px 16px; background:var(--sbg); }
+figure svg { width:100%; height:auto; display:block; overflow:visible; }
+figcaption { margin-top:8px; font-size:12.5px; color:var(--grey); line-height:1.45; }
+.endnote { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:14px; }
+.endnote span { color:var(--grey); }
+.endnote a { color:var(--ink); font-weight:500; text-decoration:none; }
+.endnote a:hover { text-decoration:underline; text-underline-offset:3px; }
+.backpill { position:fixed; right:32px; bottom:calc(32px + env(safe-area-inset-bottom,0px)); z-index:20; display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:999px;
+  background:rgba(0,0,0,.08); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset -2px 0 10px rgba(0,0,0,.1); font-size:14px; font-weight:500; color:var(--grey-nav); text-decoration:none; }
+.backpill:hover { color:var(--ink); }
+.backpill svg { width:13px; height:13px; }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px; border-radius:6px; }
+@media (max-width:640px) { h1 { font-size:26px; line-height:32px; } .backpill { right:16px; bottom:calc(20px + env(safe-area-inset-bottom,0px)); } }
+@media (prefers-reduced-motion:reduce) { main { animation:none; } }
+
+.screen { width: 100%; height: 100%; border-radius: 29px; overflow: hidden; background: var(--sbg); color: var(--sfg); display: flex; flex-direction: column; text-align: left; font-family: var(--font); }
+.s-atz { --sbg: #121314; --sfg: #f3f3f1; --smuted: #8d9196; --sgrid: #26282b; --sacc: #e3c27a; --ssoft: #3a3326; --sneg: #ff8a76; }
+.s-gta { --sbg: #ffffff; --sfg: #151515; --smuted: #767676; --sgrid: #ececec; --sacc: #217a55; --ssoft: #dcefe6; --sneg: #c8482f; }
+.s-rec { --sbg: #0f1b2d; --sfg: #eef3f8; --smuted: #8c9db3; --sgrid: #1f2f45; --sacc: #82c8ff; --ssoft: #20406a; --sneg: #ff8f7e; }
+.s-e90 { --sbg: #ffffff; --sfg: #151515; --smuted: #767676; --sgrid: #ececec; --sacc: #2563c9; --ssoft: #dde8fa; --sneg: #c8482f; }
+.s-m3  { --sbg: #17171b; --sfg: #f2f2f4; --smuted: #8f8f99; --sgrid: #29292f; --sacc: #ff9147; --ssoft: #3d2a1d; --sneg: #ff7a8a; }
+/* SVG roles, scoped to each palette */
+.g-grid { stroke: var(--sgrid); stroke-width: 1; }
+.g-axis { stroke: var(--smuted); stroke-width: 1; }
+.g-zero { stroke: var(--sfg); stroke-width: 1.25; }
+.t { fill: var(--smuted); font-family: var(--font); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.t-ink { fill: var(--sfg); font-family: var(--font); font-size: 13.5px; font-weight: 500; }
+.t-val { fill: var(--sfg); font-family: var(--font); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.t-acc { fill: var(--sacc); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.t-neg { fill: var(--sneg); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.t-bg { fill: var(--sbg); font-family: var(--font); font-size: 13px; font-weight: 600; }
+.f-acc { fill: var(--sacc); } .f-soft { fill: var(--ssoft); } .f-neg { fill: var(--sneg); } .f-bg { fill: var(--sbg); } .f-ink { fill: var(--sfg); }
+.s-acc { stroke: var(--sacc); fill: none; } .s-neg { stroke: var(--sneg); fill: none; } .s-ink { stroke: var(--sfg); fill: none; } .s-muted { stroke: var(--smuted); fill: none; }
+.dash { stroke-dasharray: 4 4; }</style>
+</head>
+<body>
+<main>
+  <p class="kick">Memo · Oct 1, 2026 · <a href="index.html#about">Stuart Nikolov</a> · 6 min read</p>
+  <h1>Canada Recession Risk: A Yield Curve Model</h1>
+  <div class="body">
+<h2>Bottom line</h2>
+<p>There is about a <strong>5% chance a Canadian recession starts by August 2027</strong>, roughly half the 12% historical base rate. All four models land between 4.9% and 5.8%. The reason is the Government of Canada yield curve: it's upward sloping at +1.39 pp (10-year minus 3-month), and since 1957 only 3% of months with a spread above +1.2 pp were followed by a recession within a year.</p>
+<p>Treat that as a floor, not a forecast. The curve gave a false alarm in 2022-24 and barely moved before 2008. It also can't price a policy shock like the 50% US tariff on Canadian goods that started August 22, 2026.</p>
+<h2>Where things stand (August 2026 data)</h2>
+<p>Market indicators look benign, apart from oil.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Latest</th>
+<th>Avg, non-recession months 1957-2025</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA term spread (10y GoC 3.66% minus 3m T-bill 2.27%)</td>
+<td>+1.39 pp</td>
+<td>+1.07 pp</td>
+<td>Steep, benign</td>
+</tr>
+<tr>
+<td>US term spread (10y UST minus 3m T-bill)</td>
+<td>+0.96 pp</td>
+<td>+1.35 pp</td>
+<td>Positive, benign</td>
+</tr>
+<tr>
+<td>WTI oil, 12-month change ($83.90/bbl)</td>
+<td>+29%</td>
+<td>+11%</td>
+<td>Rising, watch</td>
+</tr>
+<tr>
+<td>Canadian share prices, 12-month change</td>
+<td>+30%</td>
+<td>+9%</td>
+<td>Strong</td>
+</tr>
+<tr>
+<td>Unemployment gap (3m avg vs prior 12m low; rate 6.4%)</td>
+<td>-0.07 pp</td>
+<td>+0.36 pp</td>
+<td>No deterioration</td>
+</tr>
+</tbody>
+</table></div>
+<p>The macro data agrees. Statistics Canada reported Q2 2026 GDP growth of 3.3% annualized and revised Q1 from a contraction to +0.3%, which ended the talk of a technical recession (<a target="_blank" rel="noopener" href="https://www.bnnbloomberg.ca/business/economics/2026/08/28/statcan-set-to-report-q2-gdp-results-after-surprise-q1-contraction/">BNN Bloomberg</a>). In June 2026 the C.D. Howe Business Cycle Council had already judged that the Q4 2025 and Q1 2026 declines didn't qualify as a recession (<a target="_blank" rel="noopener" href="https://cdhowe.org/council/business-cycle-council/">C.D. Howe</a>).</p>
+<p>The Bank of Canada held at 2.25% on September 2. It flagged high oil prices from the Middle East conflict and the new US tariffs as risks to the recovery (<a target="_blank" rel="noopener" href="https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/">Bank of Canada</a>). Preliminary July GDP was flat.</p>
+<h2>Approach</h2>
+<p>The target is whether a new recession <strong>starts within the next 12 months</strong>. Each month is coded 1 if a business-cycle peak, as dated by the C.D. Howe Business Cycle Council, falls in the next 12 months. Months already in recession are dropped. The sample runs January 1957 to June 2025 (741 months), covering eight recessions: 1957, 1960, 1974, 1980, 1981, 1990, 2008 and 2020. It stops in mid-2025 because the outcome for later months isn't known yet.</p>
+<p>Each model is a probit:</p>
+<div class="eq">P(recession starts within 12 months) = Φ(β<sub>0</sub> + β′x<sub>t</sub>)</div>
+<p>Standard errors are Newey-West with 12 lags, because neighbouring months share most of the same 12-month outcome window.</p>
+<ol>
+<li><strong>M1, CA spread:</strong> 10-year GoC minus 3-month T-bill. This is the classic Estrella-Mishkin setup.</li>
+<li><strong>M2, CA + US spread:</strong> tests whether the US curve adds anything, given how much Canadian cycles depend on the US.</li>
+<li><strong>M3, CA spread + oil:</strong> the 12-month change in WTI. Oil spikes came before the 1974, 1980, 1990 and 2008 recessions.</li>
+<li><strong>M4, Kitchen sink:</strong> both spreads, oil, 12-month equity returns and a Sahm-style unemployment gap.</li>
+</ol>
+<p>The honest test is the backtest. From January 1985 on, each model is re-estimated every month using only outcomes that were known at the time, and then forecasts the next 12 months.</p>
+<h2>Results</h2>
+<p>The Canadian spread carries the signal. Its coefficient is negative and highly significant in every model. The US spread, equities and the unemployment gap are not significant once it's included. Oil is significant in-sample.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>CA spread</th>
+<th>US spread</th>
+<th>Oil 12m %</th>
+<th>Equities 12m %</th>
+<th>Unemp. gap</th>
+<th>Pseudo R2</th>
+<th>Prob. now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>-0.579 (0.118)***</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>0.24</td>
+<td>5.0%</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>-0.480 (0.136)***</td>
+<td>-0.166 (0.182)</td>
+<td></td>
+<td></td>
+<td></td>
+<td>0.25</td>
+<td>5.8%</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>-0.653 (0.120)***</td>
+<td></td>
+<td>0.013 (0.004)***</td>
+<td></td>
+<td></td>
+<td>0.37</td>
+<td>5.7%</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>-0.605 (0.139)***</td>
+<td>-0.092 (0.157)</td>
+<td>0.013 (0.004)***</td>
+<td>-0.008 (0.012)</td>
+<td>-0.234 (0.285)</td>
+<td>0.38</td>
+<td>4.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Probit coefficients with HAC standard errors in brackets; *** p &lt; 0.01. Constants omitted (-0.84, -0.74, -1.07, -0.89).</p>
+<p>On M1, each 1 pp fall in the spread raises the probability sharply because the probit curve is steep in this range. At +1.4 pp the odds are 5%. A flat curve gives 20%, and an inversion of -1.5 pp gives 51%.</p>
+<p><strong>Fit in-sample, fail out of sample.</strong> Every extra indicator improved in-sample fit, and none of them improved the forecast:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Specification</th>
+<th>In-sample pseudo R2</th>
+<th>Backtest AUC</th>
+<th>Backtest Brier skill, 1985-2021</th>
+<th>Backtest Brier skill, 1985-2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA spread only</td>
+<td>0.24</td>
+<td>0.80</td>
+<td>+25%</td>
+<td>-5%</td>
+</tr>
+<tr>
+<td>+ US spread</td>
+<td>0.25</td>
+<td>0.76</td>
+<td>+24%</td>
+<td>-18%</td>
+</tr>
+<tr>
+<td>+ Oil 12m %</td>
+<td>0.37</td>
+<td>0.83</td>
+<td>+11%</td>
+<td>-12%</td>
+</tr>
+<tr>
+<td>+ Equities 12m %</td>
+<td>0.24</td>
+<td>0.80</td>
+<td>+25%</td>
+<td>-7%</td>
+</tr>
+<tr>
+<td>+ Unemployment gap</td>
+<td>0.25</td>
+<td>0.79</td>
+<td>+22%</td>
+<td>-6%</td>
+</tr>
+<tr>
+<td>+ Bank Rate 12m change</td>
+<td>0.24</td>
+<td>0.74</td>
+<td>+22%</td>
+<td>-8%</td>
+</tr>
+<tr>
+<td>Kitchen sink</td>
+<td>0.38</td>
+<td>0.81</td>
+<td>-2%</td>
+<td>-38%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Brier skill compares each model's backtest errors with always forecasting the base rate; positive means the model beats that naive forecast. AUC measures how well it ranks risky months above safe ones, where 0.5 is a coin flip. Annual re-estimation is used here, so figures differ slightly from the monthly backtest.</p>
+<p>The unemployment gap even has the wrong sign. Labour data is a coincident indicator: unemployment rises once a recession is already underway and stays high afterwards, when the next recession is still years away.</p>
+<h2>Backtest: hits and misses</h2>
+<p>In real time, the spread model ranks risk well (AUC 0.79) but its levels are only as good as its last surprise.</p>
+<ul>
+<li><strong>1990:</strong> called it. The probability passed 90% in May 1989, ten months before the March 1990 peak.</li>
+<li><strong>2008:</strong> a faint warning. It hit 31% in late 2006, then faded to about 20% in the year before the October 2008 peak as the Bank of Canada started cutting. The curve was steep (+1.7 pp) by the time the recession began.</li>
+<li><strong>2020:</strong> 36% in August 2019, from a mild inversion. The pandemic, not the curve, caused the recession, so this is partly luck.</li>
+<li><strong>False alarms:</strong> 84% in early 1986 during a T-bill spike, and 75% in December 2023 at the deepest inversion since 1990 (-1.83 pp). Neither was followed by a recession.</li>
+</ul>
+<p>Through 2021, M1 beat a naive base-rate forecast by 25% (Brier skill). Including 2022-25, it falls to -4%. One episode erased the edge, which shows how fragile a model built on eight recessions is.</p>
+<h2>Scenarios</h2>
+<p>Getting to elevated risk takes a flatter curve. An oil shock on top of that is what pushes the odds above 50%.</p>
+<figure><div class="screen s-rec"><svg viewBox="0 0 520 220" role="img" aria-label="Recession probability by scenario">
+              <line class="g-grid" x1="293.3" y1="14" x2="293.3" y2="176"/><line class="g-grid" x1="396.7" y1="14" x2="396.7" y2="176"/><line class="g-grid" x1="500" y1="14" x2="500" y2="176"/>
+              <line class="g-axis" x1="190" y1="176" x2="500" y2="176"/><line class="g-zero" x1="190" y1="14" x2="190" y2="176"/>
+              <text class="t" x="190" y="195" text-anchor="middle">0%</text><text class="t" x="293.3" y="195" text-anchor="middle">20%</text><text class="t" x="396.7" y="195" text-anchor="middle">40%</text><text class="t" x="500" y="195" text-anchor="middle">60%</text>
+              <text class="t-ink" x="0" y="35">Today</text><rect class="f-acc" x="190" y="20" width="25.8" height="22" rx="2"/><text class="t-val" x="222" y="36">5%</text>
+              <text class="t-ink" x="0" y="75">Flat curve</text><rect class="f-soft" x="190" y="60" width="103.3" height="22" rx="2"/><text class="t-val" x="300" y="76">20%</text>
+              <text class="t-ink" x="0" y="115">Flat + oil +60%</text><rect class="f-soft" x="190" y="100" width="206.7" height="22" rx="2"/><text class="t-val" x="404" y="116">40%</text>
+              <text class="t-ink" x="0" y="155">Inverted + oil +60%</text><rect class="f-neg" x="190" y="140" width="273.8" height="22" rx="2"/><text class="t-val" x="471" y="156">53%</text>
+              <line class="s-ink dash" x1="250.5" y1="10" x2="250.5" y2="176" stroke-width="1.25"/>
+              <text class="t" x="250.5" y="214" text-anchor="middle">base rate 11.7%</text>
+            </svg></div><figcaption>Probability a recession starts within 12 months, by scenario. Spread-only model for the first two rows, spread + oil for the last two.</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Scenario (vs August 2026)</th>
+<th>M1, spread only</th>
+<th>M3, spread + oil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latest: spread +1.39 pp, oil +29%</td>
+<td>5%</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>Curve flattens to +0.5 pp</td>
+<td>13%</td>
+<td>16%</td>
+</tr>
+<tr>
+<td>Curve flat (0 pp)</td>
+<td>20%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Oil +60% y/y, curve unchanged</td>
+<td>5%</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>Curve flat + oil +60%</td>
+<td>20%</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>Curve inverted (-0.5 pp) + oil +60%</td>
+<td>29%</td>
+<td>53%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The spread is mostly a bet on the Bank of Canada. With the overnight rate at 2.25% and long yields near 3.7%, the curve would flatten if the Bank hikes to fight oil-driven inflation, a risk it flagged in September. You can run any combination with the calculator on the project page.</p>
+<h2>What the model can't see</h2>
+<p>The biggest risk right now is the kind of shock this model is blind to.</p>
+<ul>
+<li><strong>Trade policy.</strong> The 50% US tariff on Canadian goods took effect August 22, after the latest data in the model. Like COVID, a policy shock can start a recession without the curve inverting first. July GDP was already flat.</li>
+<li><strong>A steep curve can mislead.</strong> In 2008 the curve was +1.7 pp when the recession began, because the Bank was already cutting. Some of today's steepness reflects the Bank's 2.25% rate, not optimism about growth.</li>
+<li><strong>Small sample.</strong> Eight recessions, one of which (2020) no indicator could forecast. Dropping the 12 months before COVID barely changes M1's spread coefficient (-0.58 to -0.54), but every estimate has wide error bands.</li>
+<li><strong>Data vintages.</strong> The backtest uses today's data. Yields and share prices aren't revised, but real-time unemployment readings differed slightly.</li>
+</ul>
+<p><strong>What to watch:</strong> the 10y-3m GoC spread falling below +0.5 pp, a Bank of Canada hike, WTI up more than 50% year over year, and the unemployment gap passing +0.5 pp. That last one is a sign a recession has already started, not a warning.</p>
+<h2>Data and sources</h2>
+<p>Data pulled October 1, 2026; latest month August 2026. The Excel workbook (dashboard, live calculator, backtest) and the Python notebook that reproduces every number are available on request.</p>
+<ul>
+<li>Government of Canada yields and T-bills: <a target="_blank" rel="noopener" href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010012201">Statistics Canada table 10-10-0122-01</a>. Uses the 10-year benchmark from June 1982, spliced to the 5-10 year average before that (+0.13 pp level adjustment), minus the 3-month T-bill.</li>
+<li>US 10-year and 3-month yields, Canadian unemployment (OECD, LFS-based), Canadian share prices (OECD) and WTI: <a target="_blank" rel="noopener" href="https://fred.stlouisfed.org/">FRED</a> series GS10, TB3MS, LRUNTTTTCAM156S, SPASTT01CAM661N and WTISPLC.</li>
+<li>Recession dates: <a target="_blank" rel="noopener" href="https://cdhowe.org/council/business-cycle-council/">C.D. Howe Institute Business Cycle Council</a>, and <a target="_blank" rel="noopener" href="https://cdhowe.org/wp-content/uploads/2024/12/Commentary_366_0-1.pdf">Cross and Bergevin (2012), Commentary 366</a>, Table 1.</li>
+<li>Context: <a target="_blank" rel="noopener" href="https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/">Bank of Canada, September 2, 2026 rate decision</a>; <a target="_blank" rel="noopener" href="https://www.bnnbloomberg.ca/business/economics/2026/08/28/statcan-set-to-report-q2-gdp-results-after-surprise-q1-contraction/">BNN Bloomberg on Q2 2026 GDP</a>.</li>
+</ul>
+  </div>
+  <div class="endnote"><span>This is a student portfolio piece, not investment advice.</span><a href="index.html#recession">See the Canada recession risk project →</a></div>
+  <div class="endnote" style="border-top:0;margin-top:8px;padding-top:0"><span>Next memo</span><a href="memo-aritzia.html">Aritzia (TSX: ATZ) Investment Memo →</a></div>
+</main>
+<a class="backpill" href="index.html#recession"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H2.5M6.5 3 2.5 7l4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to project</a>
+</body>
+</html>
