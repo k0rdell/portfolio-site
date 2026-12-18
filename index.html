@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CrowdBoost | Marketing agency</title>
-  <meta name="description" content="CrowdBoost is a marketing agency that helps brands get found, talked about and recommended.">
-  <meta property="og:title" content="CrowdBoost | Marketing agency">
-  <meta property="og:description" content="We help brands get found, talked about and recommended.">
+  <title>CrowdBoost | Marketing agency in Toronto</title>
+  <meta name="description" content="CrowdBoost is a Toronto marketing agency. We follow what people say about your brand online and help you take part in those conversations.">
+  <meta property="og:title" content="CrowdBoost | Marketing agency in Toronto">
+  <meta property="og:description" content="We follow what people say about your brand online and help you take part in those conversations.">
   <meta name="theme-color" content="#182738">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23e06f47'/><path d='M11 21L21 11M13 11h8v8' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,601&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1689124668024-708662589ee3?auto=format&fit=crop&w=2400&q=70">
   <style>
     :root {
       --navy: #182738;
@@ -27,140 +28,88 @@
       --accent-2: #e98560;
       --accent-ink: #b24f2b;
       --ok: #3ddc84;
-      --col: 1040px;
-      --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --col: 1120px;
+      --sans: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
       --ease: cubic-bezier(.2,.8,.2,1);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; font-family: var(--sans); color: var(--navy); background: var(--white); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    h1, h2, h3 { margin: 0; letter-spacing: -0.035em; line-height: 1.05; }
+    h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
     p { margin: 0; }
-    em { font-style: italic; }
     .col { max-width: var(--col); margin: 0 auto; padding: 0 28px; }
-    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--text-3); }
-    .eyebrow.acc { color: var(--accent-ink); }
-    .center { text-align: center; }
+    .label { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
     .ph { background: #fde68a; outline: 1px dashed #b88a00; padding: 0 4px; border-radius: 3px; color: #5c4600; }
 
-    .btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: background .15s, color .15s, border-color .15s, transform .25s var(--ease); }
+    /* BUTTONS */
+    .btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 24px; border-radius: 999px; font-weight: 500; font-size: 16px; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: background .15s, color .15s, border-color .15s; }
     .btn-acc { background: var(--accent); color: var(--navy); }
     .btn-acc:hover { background: var(--accent-2); }
-    /* soft coral glow that drifts around the main button */
-    .btn-acc::before { content: ""; position: absolute; inset: -8px -12px; border-radius: inherit; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(224,111,71,.6), rgba(224,111,71,0)); filter: blur(10px); opacity: .45; animation: drift 6.4s ease-in-out infinite alternate; transition: opacity .3s; }
-    .btn-acc:hover::before { opacity: .9; }
-    @keyframes drift { 0% { transform: translateX(-4%) scale(.96); } 50% { transform: translateX(2%) scale(1.05); } 100% { transform: translateX(4%) scale(.99); } }
-    /* arrow badge: on hover the arrow flies out and comes back */
-    .arr { width: 22px; height: 22px; margin-right: -8px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: rgba(24,39,56,.14); flex: none; }
-    .btn-navy .arr, .btn-ghost .arr { background: rgba(255,255,255,.16); }
-    .btn:hover .arr svg { animation: fly .5s cubic-bezier(.6,0,.2,1); }
-    @keyframes fly { 45% { transform: translate(130%, -130%); } 46% { transform: translate(-130%, 130%); } 100% { transform: none; } }
-    .btn-ghost { border-color: rgba(255,255,255,.6); color: var(--white); background: transparent; }
+    .btn-acc::before { content: ""; position: absolute; inset: -8px -12px; border-radius: inherit; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(224,111,71,.55), rgba(224,111,71,0)); filter: blur(10px); opacity: 0; transition: opacity .3s; }
+    .btn-acc:hover::before { opacity: .8; }
+    .btn-ghost { border-color: rgba(255,255,255,.55); color: var(--white); background: transparent; }
     .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
     .btn-navy { background: var(--navy); color: var(--white); }
     .btn-navy:hover { background: var(--navy-3); }
-    .btn-line { border-color: #d9cfc8; color: var(--navy); background: transparent; }
-    .btn-line:hover { border-color: var(--navy); }
-    .more { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+    .arr { width: 22px; height: 22px; margin-right: -8px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: rgba(24,39,56,.14); flex: none; }
+    .btn:hover .arr svg { animation: fly .5s cubic-bezier(.6,0,.2,1); }
+    @keyframes fly { 45% { transform: translate(130%, -130%); } 46% { transform: translate(-130%, 130%); } 100% { transform: none; } }
 
-    /* NAV */
     /* NAV: transparent over the hero, then a frosted pill that hides on scroll down */
     .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; color: var(--white); transition: transform .4s var(--ease); }
     .nav.hide { transform: translateY(-110%); }
     .nav-in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 28px; height: 80px; display: flex; align-items: center; justify-content: space-between; border: 1px solid transparent; border-radius: 999px; transition: height .35s var(--ease), max-width .35s var(--ease), margin .35s var(--ease), padding .35s var(--ease), background .35s, border-color .35s, box-shadow .35s; }
-    .nav.scrolled .nav-in { width: calc(100% - 24px); max-width: 1120px; height: 60px; margin-top: 12px; padding: 0 10px 0 18px; background: rgba(24,39,56,.78); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-color: rgba(255,255,255,.08); box-shadow: 0 18px 40px -22px rgba(0,0,0,.55); }
-    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.03em; }
-    .logo b { color: var(--accent); font-weight: 800; }
-    .logo-mark { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none; }
-    /* spinning light rim and arrow nudge on hover */
-    .logo-mark::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(transparent 0 65%, rgba(255,255,255,.95) 85%, transparent); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1px)); opacity: 0; transition: opacity .3s; }
-    .logo:hover .logo-mark::after { opacity: 1; animation: spin 1.6s linear infinite; }
+    .nav.scrolled .nav-in { width: calc(100% - 24px); max-width: 1120px; height: 60px; margin-top: 12px; padding: 0 10px 0 18px; background: rgba(24,39,56,.8); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-color: rgba(255,255,255,.08); box-shadow: 0 18px 40px -22px rgba(0,0,0,.55); }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: -0.03em; }
+    .logo b { color: var(--accent); font-weight: 600; }
+    .logo-mark { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; flex: none; }
     .logo-mark svg { transition: transform .3s var(--ease); }
     .logo:hover .logo-mark svg { transform: translate(1.5px, -1.5px); }
-    @keyframes spin { to { transform: rotate(360deg); } }
     .nav-links { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 500; }
-    .nav-links a { text-decoration: none; opacity: .88; }
+    .nav-links a { text-decoration: none; opacity: .85; }
     .nav-links a:hover { opacity: 1; }
     .nav-links .btn { opacity: 1; padding: 9px 20px; font-size: 15px; }
-    .burger { display: none; background: none; border: 1px solid rgba(255,255,255,.5); color: var(--white); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .burger { display: none; background: none; border: 1px solid rgba(255,255,255,.5); color: var(--white); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
 
-    /* HERO: full-bleed photo */
-    .hero { position: relative; min-height: 100vh; min-height: 100svh; color: var(--white); display: flex; align-items: center; overflow: hidden;
-      background: var(--navy) url("https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=2400&q=70") center 40% / cover no-repeat; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(24,39,56,.9) 0%, rgba(24,39,56,.65) 45%, rgba(24,39,56,.25) 100%), linear-gradient(0deg, rgba(24,39,56,.55), transparent 40%); }
+    /* HERO: full-bleed photo that settles in on load and shifts with the cursor and scroll */
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; color: var(--white); display: flex; align-items: center; overflow: hidden; background: var(--navy); }
+    .hero-bg { position: absolute; inset: -30px; will-change: transform; }
+    .hero-img { position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1689124668024-708662589ee3?auto=format&fit=crop&w=2400&q=70") center 55% / cover no-repeat; animation: settle 2.6s var(--ease) both; }
+    @keyframes settle { from { transform: scale(1.1); opacity: 0; } to { transform: none; opacity: 1; } }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(24,39,56,.92) 0%, rgba(24,39,56,.7) 45%, rgba(24,39,56,.3) 100%), linear-gradient(0deg, rgba(24,39,56,.6), transparent 45%); }
     .hero-in { position: relative; z-index: 2; width: 100%; padding-top: 140px; padding-bottom: 110px; }
-    .hero h1 { font-size: clamp(42px, 5.6vw, 72px); font-weight: 800; max-width: 860px; }
-    .hero h1 em { color: var(--accent); }
-    .hero .sub { margin-top: 24px; font-size: 20px; line-height: 1.5; max-width: 600px; color: rgba(255,255,255,.88); }
-    .hero .ctas { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .credit { position: absolute; right: 20px; bottom: 14px; z-index: 2; font-size: 11px; color: rgba(255,255,255,.55); text-decoration: none; }
+    .hero h1 { font-size: clamp(44px, 6.2vw, 84px); max-width: 820px; letter-spacing: -0.04em; line-height: 1; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero .sub { margin-top: 26px; font-size: 20px; line-height: 1.55; max-width: 590px; color: rgba(255,255,255,.86); }
+    .hero .ctas { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
     .hero-in > * { animation: rise .9s var(--ease) both; }
-    .hero-in > :nth-child(2) { animation-delay: .1s; }
-    .hero-in > :nth-child(3) { animation-delay: .22s; }
-    .hero-in > :nth-child(4) { animation-delay: .34s; }
+    .hero-in > :nth-child(2) { animation-delay: .12s; }
+    .hero-in > :nth-child(3) { animation-delay: .24s; }
     @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-    /* water ripple (WebGL), cursor sheen and click rings */
-    .hero-gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity .6s; }
-    .hero-gl.ready { opacity: 1; }
-    .hero-sheen { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s; mix-blend-mode: screen; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.16), rgba(255,255,255,.04) 45%, transparent 70%); }
-    .hero.hover .hero-sheen { opacity: 1; }
-    .ring { position: absolute; z-index: 1; pointer-events: none; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 50%; animation: ring .9s cubic-bezier(.16,1,.3,1) forwards; }
-    @keyframes ring { from { opacity: .9; transform: scale(.2); } to { opacity: 0; transform: scale(9); } }
+    .credit { position: absolute; right: 20px; bottom: 14px; z-index: 2; font-size: 11px; color: rgba(255,255,255,.55); text-decoration: none; }
 
     /* SECTIONS */
-    section { padding: 128px 0; }
-    h2 { font-size: clamp(34px, 3.8vw, 48px); font-weight: 800; }
-    h2 em { color: var(--accent-ink); }
-    .lead { margin-top: 20px; font-size: 19px; color: var(--text-2); line-height: 1.55; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-    /* scroll reveal (uses `translate` so it doesn't fight hover transforms) */
+    section { padding: 112px 0; }
+    h2 { font-size: clamp(34px, 3.8vw, 50px); }
+    .lead { margin-top: 18px; font-size: 19px; color: var(--text-2); line-height: 1.55; max-width: 600px; }
     .js [data-reveal] { opacity: 0; translate: 0 22px; transition: opacity .8s var(--ease), translate .8s var(--ease), transform .3s var(--ease), box-shadow .3s, border-color .3s; transition-delay: var(--d, 0ms); }
     .js [data-reveal].in { opacity: 1; translate: 0 0; }
 
-    /* Mock UI */
-    .panel { position: relative; overflow: hidden; background: var(--navy); color: #e8edf3; border-radius: 10px; padding: 22px; font-size: 13px; box-shadow: 0 40px 80px -40px rgba(24,39,56,.55); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
-    /* coral spotlight that follows the cursor */
-    .panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(224,111,71,.16), transparent 60%); }
-    .panel:hover::after { opacity: 1; }
-    /* rows slide in and bars grow when the card scrolls into view */
-    .panel .row { transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 140ms + 150ms); }
-    .panel.pre .row { opacity: 0; transform: translateY(8px); }
-    .panel.pre .bars span { transform: scaleY(0); }
-    .ph-head { display: flex; justify-content: space-between; align-items: center; color: #8d9aab; font-size: 12px; margin-bottom: 14px; }
-    .ph-head strong { color: #fff; font-size: 14px; font-weight: 600; }
-    .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 11px 13px; background: var(--navy-2); border-radius: 6px; align-items: center; }
-    .row + .row { margin-top: 6px; }
-    .row small { display: block; color: #8d9aab; font-size: 11px; margin-top: 2px; }
-    .chip { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 4px; background: var(--navy-3); color: #c9d3df; white-space: nowrap; }
-    .chip.acc { background: var(--accent); color: var(--navy); }
-    .chip.ok { background: #173b2c; color: var(--ok); }
-    .chip.bad { background: #43211d; color: #ff9b8a; }
-    .chip.swap { animation: pop .45s var(--ease); }
-    @keyframes pop { 0% { transform: scale(.8); opacity: 0; } 100% { transform: none; opacity: 1; } }
-    .illus { margin-top: 12px; font-family: var(--mono); font-size: 11px; color: var(--text-3); letter-spacing: .08em; text-transform: uppercase; }
-    .bars { display: flex; align-items: flex-end; gap: 6px; height: 90px; margin: 6px 0 16px; }
-    .bars span { flex: 1; background: var(--navy-3); border-radius: 3px 3px 0 0; transform-origin: bottom; transition: transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
-    .bars span.hi { background: var(--accent); }
-
-    /* SERVICES: sticky heading + numbered cards */
+    /* SERVICES */
     .services { background: var(--cream); }
-    .svc-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: start; }
-    .svc-head { position: sticky; top: 48px; }
-    .cards { display: grid; gap: 40px; }
-    .card { border: 1px solid var(--line); border-radius: 10px; padding: 32px; background: var(--white); transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; }
+    .cards { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; padding: 28px; background: var(--white); transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -40px rgba(24,39,56,.35); border-color: #e3d6cd; }
-    .card-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--text-2); }
-    /* pulsing "live" dot */
-    .tag::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: 1px; animation: pulse 2s ease-out infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(224,111,71,.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(224,111,71,0); } }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .card h3 { font-size: 23px; margin: 20px 0 10px; letter-spacing: -0.025em; line-height: 1.15; }
+    .card p { color: var(--text-2); font-size: 16px; }
+    .card .panel { margin-top: auto; }
+    .card p + .panel { margin-top: 24px; }
 
-    /* service icons, animated on card hover */
-    .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--cream); color: var(--accent-ink); display: grid; place-items: center; flex: none; transition: background .3s, color .3s; }
+    .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--cream); color: var(--accent-ink); display: grid; place-items: center; flex: none; transition: background .3s, color .3s; }
     .card:hover .ico { background: var(--accent); color: var(--white); }
-    .ico svg, .sico svg { overflow: visible; }
+    .ico svg { overflow: visible; }
     .card:hover .lens { animation: scan 1.6s ease-in-out infinite; }
     @keyframes scan { 25% { transform: translate(-2px, -1px); } 50% { transform: translate(2px, 1px); } 75% { transform: translate(1px, -2px); } }
     .card:hover .back { animation: bob 1.2s ease-in-out infinite; }
@@ -174,21 +123,38 @@
     .card:hover .chk { animation: draw2 .6s ease both; }
     @keyframes draw { from { stroke-dashoffset: 12; } }
     @keyframes draw2 { from { stroke-dashoffset: 12; } }
-    .card h3 { font-size: 26px; font-weight: 700; margin: 14px 0 14px; letter-spacing: -0.025em; }
-    .card ul { margin: 0; padding: 0; list-style: none; color: var(--text-2); }
-    .card li { padding: 4px 0 4px 20px; position: relative; }
-    .card li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-    .card .panel { margin: 26px 0 22px; box-shadow: none; }
 
-    /* DARK */
+    /* Example product cards */
+    .panel { position: relative; overflow: hidden; background: var(--navy); color: #e8edf3; border-radius: 10px; padding: 16px; font-size: 12.5px; line-height: 1.45; }
+    .panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(224,111,71,.16), transparent 60%); }
+    .panel:hover::after { opacity: 1; }
+    .p-head { display: flex; justify-content: space-between; align-items: center; color: #8d9aab; font-size: 11.5px; margin-bottom: 10px; }
+    .p-head strong { color: #fff; font-size: 12.5px; font-weight: 500; }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 10px 11px; background: var(--navy-2); border-radius: 6px; align-items: center; transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 140ms + 150ms); }
+    .row + .row { margin-top: 6px; }
+    .row small { display: block; color: #8d9aab; font-size: 11px; margin-top: 2px; }
+    .panel.pre .row { opacity: 0; transform: translateY(8px); }
+    .chip { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 4px; background: var(--navy-3); color: #c9d3df; white-space: nowrap; }
+    .chip.acc { background: var(--accent); color: var(--navy); }
+    .chip.ok { background: #173b2c; color: var(--ok); }
+    .chip.bad { background: #43211d; color: #ff9b8a; }
+    .chip.swap { animation: pop .45s var(--ease); }
+    @keyframes pop { from { transform: scale(.8); opacity: 0; } }
+
+    /* HOW WE WORK */
     .dark { position: relative; overflow: hidden; background: var(--navy); color: var(--white); }
     .dark > .col { position: relative; z-index: 1; }
-    /* dot grid that lights up coral around the cursor */
+    .dark .lead { color: rgba(255,255,255,.72); }
     .dots { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.6px); background-size: 24px 24px; -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
     .dots::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--accent) 1.3px, transparent 1.9px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%); mask-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%); opacity: var(--glow, 0); transition: opacity .4s; }
-    /* step icons */
-    .sico { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #2e4259; color: var(--accent); display: grid; place-items: center; margin-bottom: 18px; overflow: hidden; transition: border-color .3s, background .3s; }
+    .steps { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2e4259; }
+    .step { padding: 28px 24px 0 0; }
+    .step + .step { padding-left: 24px; border-left: 1px solid #2e4259; }
+    .sico { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #2e4259; color: var(--accent); display: grid; place-items: center; margin-bottom: 20px; overflow: hidden; transition: border-color .3s, background .3s; }
+    .sico svg { overflow: visible; }
     .step:hover .sico { border-color: var(--accent); background: rgba(224,111,71,.1); }
+    .step h3 { font-size: 21px; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .step p { color: rgba(255,255,255,.68); font-size: 15px; }
     .eq path { transform-box: fill-box; transform-origin: center; }
     .step:hover .eq path { animation: eq .8s ease-in-out infinite alternate; }
     .eq path:nth-child(2) { animation-delay: .15s !important; }
@@ -204,34 +170,16 @@
     .grow path:nth-child(2) { animation-delay: .08s !important; }
     .grow path:nth-child(3) { animation-delay: .16s !important; }
     @keyframes grow { from { transform: scaleY(.15); } }
-    .dark .lead { color: rgba(255,255,255,.72); }
-    .dark .eyebrow { color: var(--accent); }
-    .dark h2 em { color: var(--accent); }
-    .steps { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2e4259; text-align: left; }
-    .step { padding: 28px 24px 0 0; }
-    .step + .step { padding-left: 24px; border-left: 1px solid #2e4259; }
-    .step .n { font-family: var(--mono); font-size: 12px; color: var(--accent); }
-    .step h3 { font-size: 21px; margin: 10px 0 8px; letter-spacing: -0.02em; }
-    .step p { color: rgba(255,255,255,.68); font-size: 15px; }
-    .values { margin-top: 112px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #2e4259; border: 1px solid #2e4259; border-radius: 10px; overflow: hidden; text-align: left; }
-    .values div { background: var(--navy); padding: 32px; }
-    .values h3 { font-size: 20px; letter-spacing: -0.02em; }
-    .values p { margin-top: 10px; color: rgba(255,255,255,.68); font-size: 15px; }
-
-    /* CTA band */
-    .band { position: relative; overflow: hidden; padding: 112px 0; text-align: center; }
-    .band > .col { position: relative; z-index: 1; }
-    /* coral glow that drifts and follows the cursor */
-    .blob { position: absolute; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(224,111,71,.24), rgba(224,111,71,0)); transform: translate(50vw, 200px); }
-    .band h2 { font-size: clamp(36px, 4.6vw, 60px); max-width: 820px; margin: 0 auto; }
-    .band .ctas { margin-top: 32px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .terms { margin-top: 64px; padding-top: 28px; border-top: 1px solid #2e4259; display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 15px; color: rgba(255,255,255,.78); }
+    .terms span { display: inline-flex; align-items: center; gap: 10px; }
+    .terms svg { color: var(--accent); flex: none; }
 
     /* CONTACT */
     .contact { background: var(--cream); }
     .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
     .meta { margin-top: 32px; display: grid; gap: 10px; font-size: 15px; color: var(--text-2); }
-    form { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 32px; display: grid; gap: 16px; }
-    label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+    form { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 32px; display: grid; gap: 16px; }
+    label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; }
     input, select, textarea { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--navy); }
     input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
     textarea { min-height: 110px; resize: vertical; }
@@ -243,10 +191,9 @@
     .opts input { accent-color: var(--accent); }
     .hidden { display: none; }
 
-    footer { background: var(--navy); color: rgba(255,255,255,.62); padding: 56px 0; font-size: 14px; }
-    .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+    footer { background: var(--navy); color: rgba(255,255,255,.62); padding: 48px 0; font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
     .foot .logo { color: var(--white); font-size: 18px; }
-    .foot p { margin-top: 14px; }
     .foot nav a { text-decoration: none; margin-left: 22px; }
     .foot nav a:hover { color: var(--white); }
 
@@ -254,22 +201,21 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .js [data-reveal] { opacity: 1; translate: none; }
-      .hero-gl, .hero-sheen, .ring, .blob, .dots::after { display: none; }
+      .dots::after { display: none; }
     }
     @media (max-width: 960px) {
-      .split, .svc-wrap, .contact-grid { grid-template-columns: 1fr; gap: 44px; }
-      .svc-head { position: static; }
+      .cards, .contact-grid { grid-template-columns: 1fr; gap: 20px; }
+      .contact-grid { gap: 44px; }
       .steps { grid-template-columns: 1fr 1fr; row-gap: 32px; }
       .step:nth-child(3) { border-left: 0; padding-left: 0; }
-      .values { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       body { font-size: 16px; }
-      section, .band { padding: 84px 0; }
-      .nav-links { display: none; position: absolute; top: 80px; left: 16px; right: 16px; flex-direction: column; align-items: flex-start; gap: 18px; background: var(--navy-2); border: 1px solid #2e4259; border-radius: 10px; padding: 22px; }
+      section { padding: 84px 0; }
+      .nav-links { display: none; position: absolute; top: 80px; left: 16px; right: 16px; flex-direction: column; align-items: flex-start; gap: 18px; background: var(--navy-2); border: 1px solid #2e4259; border-radius: 12px; padding: 22px; }
       .nav-links.open { display: flex; }
       .burger { display: block; }
-      .hero::before { background: linear-gradient(0deg, rgba(24,39,56,.92) 10%, rgba(24,39,56,.6)); }
+      .hero::before { background: linear-gradient(0deg, rgba(24,39,56,.94) 10%, rgba(24,39,56,.62)); }
       .hero-in { padding-top: 120px; padding-bottom: 72px; }
       .steps, .two { grid-template-columns: 1fr; }
       .step { border-left: 0 !important; padding-left: 0 !important; }
@@ -296,96 +242,57 @@
 <main id="top">
 
   <section class="hero" aria-label="Introduction" style="padding:0">
-    <canvas class="hero-gl" data-src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&amp;fit=crop&amp;w=2400&amp;q=70" aria-hidden="true"></canvas>
-    <div class="hero-sheen" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true"><div class="hero-img"></div></div>
     <div class="col hero-in">
-      <p class="eyebrow" style="color:rgba(255,255,255,.72)">Marketing agency</p>
-      <h1 style="margin-top:18px">Getting scrolled past is optional. Get the <em>crowd</em> on your side.</h1>
-      <p class="sub">CrowdBoost helps brands get found, talked about and recommended. We plan it, make it, run it, and show you what worked.</p>
+      <h1>Be the brand people <em>recommend</em>.</h1>
+      <p class="sub">CrowdBoost is a Toronto marketing agency. We follow what people say about your brand and your category online, and help you take part in those conversations from your own accounts.</p>
       <div class="ctas">
-        <a class="btn btn-acc" data-magnet href="#contact">Book a call <span class="arr"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn btn-ghost" data-magnet href="#services">See what we do</a>
+        <a class="btn btn-acc" href="#contact">Book a call <span class="arr"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-ghost" href="#services">Our services</a>
       </div>
     </div>
-    <a class="credit" href="https://unsplash.com/photos/crowd-at-concert-in-moscow-hTv8aaPziOQ" rel="noopener">Photo: Unsplash</a>
-  </section>
-
-  <section>
-    <div class="col split">
-      <div>
-        <div class="panel" aria-label="Example brand mentions dashboard">
-          <div class="ph-head"><strong>Brand mentions</strong><span>Last 30 days</span></div>
-          <div class="bars" aria-hidden="true"><span style="height:22%"></span><span style="height:30%"></span><span style="height:26%"></span><span style="height:38%"></span><span style="height:35%"></span><span style="height:48%"></span><span style="height:44%"></span><span style="height:58%"></span><span style="height:55%"></span><span class="hi" style="height:72%"></span><span class="hi" style="height:84%"></span><span class="hi" style="height:96%"></span></div>
-          <div class="row"><span>“Which one would you actually recommend?”<small>Community thread · 2h ago</small></span><span class="chip ok">Positive</span></div>
-          <div class="row"><span>Comparison guide: the top 5 for beginners<small>Search result · position 3</small></span><span class="chip">Neutral</span></div>
-        </div>
-        <p class="illus">Illustrative</p>
-      </div>
-      <div data-reveal>
-        <p class="eyebrow acc">Why it matters</p>
-        <h2 style="margin-top:14px">Ads get skipped. <em>Recommendations</em> don't.</h2>
-        <p class="lead">People trust what other people say more than what brands say about themselves. We help brands earn a place in those conversations: in search results, on social, and in the online communities where buying decisions get made.</p>
-      </div>
-    </div>
+    <a class="credit" href="https://unsplash.com/photos/a-view-of-a-city-at-night-from-the-top-of-a-building-9v1hBRcwCa8" rel="noopener">Photo: Ahnaf Piash / Unsplash</a>
   </section>
 
   <section class="services" id="services">
-    <div class="col svc-wrap">
-      <div class="svc-head" data-reveal>
-        <p class="eyebrow acc">What we do</p>
-        <h2 style="margin-top:14px">From first impression to <em>first choice</em>.</h2>
-        <p class="lead">Three services that work on their own and work better together. One team, one plan, and reporting in plain English.</p>
+    <div class="col">
+      <div data-reveal>
+        <h2>What we do</h2>
+        <p class="lead">Search, social and reputation work, run by one small team. Take one service or all three.</p>
       </div>
       <div class="cards">
 
         <article class="card" data-reveal>
-          <div class="card-top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lens"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></svg></span><span class="eyebrow acc">01 · Search</span><span class="tag">Get found</span></div>
-          <h3>Be the answer when they search.</h3>
-          <ul>
-            <li>Find the searches your buyers make right before they decide.</li>
-            <li>Create the pages, posts and content that rank for them.</li>
-            <li>Track where you show up, every month.</li>
-          </ul>
+          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lens"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></svg></span><span class="label">Search</span></div>
+          <h3>Rank for the questions buyers ask.</h3>
+          <p>We find the searches people make right before they choose, then write and improve the pages that answer them.</p>
           <div class="panel" aria-label="Example search tracker">
-            <div class="ph-head"><strong>Target searches</strong><span>Illustrative</span></div>
-            <div class="row"><span>best [category] for beginners<small>Position <b data-count-from="18" data-count-to="3">3</b> · up from 18</small></span><span class="chip ok">Ranking</span></div>
-            <div class="row"><span>[your brand] vs [competitor]<small>New page this month</small></span><span class="chip acc">In progress</span></div>
-            <div class="row"><span>is [your brand] worth it<small>Not ranking yet</small></span><span class="chip">Planned</span></div>
+            <div class="p-head"><strong>Target searches</strong><span>Example</span></div>
+            <div class="row"><span>best standing desk for small spaces<small>Position <b data-count-from="18" data-count-to="3">3</b>, up from 18</small></span><span class="chip ok">Ranking</span></div>
+            <div class="row"><span>standing desk vs desk converter<small>New page this month</small></span><span class="chip acc">In progress</span></div>
           </div>
-          <a class="more" href="#contact">Talk to us about search →</a>
         </article>
 
-        <article class="card" data-reveal>
-          <div class="card-top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="back" d="M8 6V5a2.5 2.5 0 0 1 2.5-2.5h8A2.5 2.5 0 0 1 21 5v5a2.5 2.5 0 0 1-2.5 2.5H18v2.5l-2.5-2.5"/><path d="M3 10.5A2.5 2.5 0 0 1 5.5 8h8a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3A2.5 2.5 0 0 1 3 15.5z"/><g class="typing" fill="currentColor" stroke="none"><circle cx="6.8" cy="13" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="12.2" cy="13" r="1"/></g></svg></span><span class="eyebrow acc">02 · Community &amp; social</span><span class="tag">Get talked about</span></div>
-          <h3>Show up where people swap advice.</h3>
-          <ul>
-            <li>Map the platforms and communities your buyers actually use.</li>
-            <li>Content made for each platform, posted from accounts that are open about who they are.</li>
-            <li>Day-to-day engagement, replies and community building.</li>
-          </ul>
+        <article class="card" data-reveal style="--d:100ms">
+          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="back" d="M8 6V5a2.5 2.5 0 0 1 2.5-2.5h8A2.5 2.5 0 0 1 21 5v5a2.5 2.5 0 0 1-2.5 2.5H18v2.5l-2.5-2.5"/><path d="M3 10.5A2.5 2.5 0 0 1 5.5 8h8a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3A2.5 2.5 0 0 1 3 15.5z"/><g class="typing" fill="currentColor" stroke="none"><circle cx="6.8" cy="13" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="12.2" cy="13" r="1"/></g></svg></span><span class="label">Community &amp; social</span></div>
+          <h3>Join the conversations about your category.</h3>
+          <p>We find where your customers ask for advice and take part from your brand's accounts, with posts, replies and Q&amp;As you approve.</p>
           <div class="panel" aria-label="Example content calendar">
-            <div class="ph-head"><strong>This week</strong><span>Illustrative</span></div>
-            <div class="row"><span>Founder Q&amp;A<small>Community · Tuesday</small></span><span class="chip ok">Approved</span></div>
-            <div class="row"><span>“3 mistakes first-time buyers make”<small>Short video · Thursday</small></span><span class="chip acc" data-next="Scheduled" data-next-class="ok" data-delay="2200">Editing</span></div>
-            <div class="row"><span>Reply round-up<small>Comments and DMs · daily</small></span><span class="chip">Ongoing</span></div>
+            <div class="p-head"><strong>This week</strong><span>Example</span></div>
+            <div class="row"><span>Founder Q&amp;A<small>Community forum, Tuesday</small></span><span class="chip ok">Approved</span></div>
+            <div class="row"><span>“3 mistakes first-time buyers make”<small>Short video, Thursday</small></span><span class="chip acc" data-next="Scheduled" data-next-class="ok" data-delay="2200">Editing</span></div>
           </div>
-          <a class="more" href="#contact">Talk to us about community →</a>
         </article>
 
-        <article class="card" data-reveal>
-          <div class="card-top"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7 2.7v5.6c0 4.4-3 8.1-7 9.4-4-1.3-7-5-7-9.4V5.5z"/><path class="chk" d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg></span><span class="eyebrow acc">03 · Reputation</span><span class="tag">Stay trusted</span></div>
-          <h3>Protect what people see about you.</h3>
-          <ul>
-            <li>Monitoring of your brand, products and competitors.</li>
-            <li>Alerts as soon as a complaint starts to spread.</li>
-            <li>Calm, factual responses, approved by you before they go out.</li>
-          </ul>
+        <article class="card" data-reveal style="--d:200ms">
+          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7 2.7v5.6c0 4.4-3 8.1-7 9.4-4-1.3-7-5-7-9.4V5.5z"/><path class="chk" d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg></span><span class="label">Reputation</span></div>
+          <h3>Know what's being said, and respond well.</h3>
+          <p>We monitor mentions of your brand and competitors, flag complaints early, and draft replies for your approval.</p>
           <div class="panel" aria-label="Example alert">
-            <div class="ph-head"><strong>Alert · rising</strong><span>14 min ago</span></div>
-            <div class="row"><span>“Has anyone else had this problem with their order?”<small>Community post · 38 reactions in 1h</small></span><span class="chip bad" data-next="Replied" data-next-class="ok" data-delay="3000">Needs reply</span></div>
-            <div class="row"><span>Reply drafted for your approval<small>Your official account</small></span><span class="chip acc" data-next="Approved" data-next-class="ok" data-delay="2000">Ready</span></div>
+            <div class="p-head"><strong>New mention</strong><span>14 min ago</span></div>
+            <div class="row"><span>“Has anyone else had this problem with their order?”<small>Forum post, 38 reactions in 1h</small></span><span class="chip bad" data-next="Replied" data-next-class="ok" data-delay="3000">Needs reply</span></div>
+            <div class="row"><span>Reply drafted for your approval<small>From your brand account</small></span><span class="chip acc" data-next="Approved" data-next-class="ok" data-delay="2000">Ready</span></div>
           </div>
-          <a class="more" href="#contact">Talk to us about reputation →</a>
         </article>
 
       </div>
@@ -394,46 +301,33 @@
 
   <section class="dark" id="how">
     <div class="dots" aria-hidden="true"></div>
-    <div class="col center">
+    <div class="col">
       <div data-reveal>
-        <p class="eyebrow">How we work</p>
-        <h2 style="margin-top:14px">A clear plan in week one. <em>Results</em> you can see.</h2>
-        <p class="lead" style="max-width:640px;margin-left:auto;margin-right:auto">You always know what we're doing and why, and nothing goes out under your name until you've approved it.</p>
+        <h2>How we work</h2>
+        <p class="lead">Nothing is published under your name until you've approved it.</p>
       </div>
       <div class="steps">
-        <div class="step" data-reveal><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="eq"><path d="M5 10v4"/><path d="M8.5 7v10"/><path d="M12 4v16"/><path d="M15.5 8v8"/><path d="M19 10.5v3"/></g></svg></span><span class="n">01</span><h3>Listen</h3><p>Where your brand stands today, who your buyers are, and where they look for advice.</p></div>
-        <div class="step" data-reveal style="--d:100ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="18" r="2"/><path class="route" d="M7.5 18H13a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5.5" stroke-dasharray="2.5 2.5"/><circle cx="18.5" cy="6" r="2"/></svg></span><span class="n">02</span><h3>Plan</h3><p>A 90-day plan with clear goals, channels and the content to get there.</p></div>
-        <div class="step" data-reveal style="--d:200ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="fly"><path d="M7 17L17 7M9 7h8v8"/></g></svg></span><span class="n">03</span><h3>Launch</h3><p>We create, publish and engage, with your sign-off at every step.</p></div>
-        <div class="step" data-reveal style="--d:300ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17" opacity=".45"/><g class="grow"><path d="M7 18v-5"/><path d="M12 18V9"/><path d="M17 18V5"/></g></svg></span><span class="n">04</span><h3>Report</h3><p>A monthly report on what moved, what didn't, and what we'll do next.</p></div>
+        <div class="step" data-reveal><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="eq"><path d="M5 10v4"/><path d="M8.5 7v10"/><path d="M12 4v16"/><path d="M15.5 8v8"/><path d="M19 10.5v3"/></g></svg></span><h3>Audit</h3><p>Where you rank, what people say about you, and which channels your customers use.</p></div>
+        <div class="step" data-reveal style="--d:100ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="18" r="2"/><path class="route" d="M7.5 18H13a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5.5" stroke-dasharray="2.5 2.5"/><circle cx="18.5" cy="6" r="2"/></svg></span><h3>Plan</h3><p>A 90-day plan with goals, channels and a content calendar.</p></div>
+        <div class="step" data-reveal style="--d:200ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="fly"><path d="M7 17L17 7M9 7h8v8"/></g></svg></span><h3>Publish</h3><p>We write, post and reply once you've signed off.</p></div>
+        <div class="step" data-reveal style="--d:300ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17" opacity=".45"/><g class="grow"><path d="M7 18v-5"/><path d="M12 18V9"/><path d="M17 18V5"/></g></svg></span><h3>Report</h3><p>Monthly results against the plan's goals, and what changes next.</p></div>
       </div>
-      <div class="values" data-reveal>
-        <div><h3>Small team, senior work</h3><p>The people you meet on the first call are the people doing the work.</p></div>
-        <div><h3>No long lock-ins</h3><p>Month-to-month after onboarding. We keep clients by getting results.</p></div>
-        <div><h3>Plain-English reporting</h3><p>What we spent, what it did, and what's next. No vanity metrics.</p></div>
+      <div class="terms" data-reveal>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Month-to-month after onboarding</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The people on your first call do the work</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly reports written for non-marketers</span>
       </div>
     </div>
   </section>
 
-  <div class="band">
-    <div class="blob" aria-hidden="true"></div>
-    <div class="col" data-reveal>
-      <h2>Ready to get the <em style="color:var(--accent-ink)">crowd</em> on your side?</h2>
-      <div class="ctas">
-        <a class="btn btn-navy" data-magnet href="#contact">Book a call <span class="arr"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn btn-line" data-magnet href="#services">See our services</a>
-      </div>
-    </div>
-  </div>
-
   <section class="contact" id="contact">
     <div class="col contact-grid">
       <div data-reveal>
-        <p class="eyebrow acc">Contact</p>
-        <h2 style="margin-top:14px">Tell us where you want to <em>show up</em>.</h2>
-        <p class="lead">Share a little about your brand and goals. We'll reply within one business day to set up a call.</p>
+        <h2>Let's talk.</h2>
+        <p class="lead">Tell us about your brand and what you want to achieve. We reply within one business day.</p>
         <div class="meta">
           <span>Email: <span class="ph">hello@crowdboost.com</span></span>
-          <span>Based in Toronto, Canada</span>
+          <span>Toronto, Canada</span>
         </div>
       </div>
       <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html">
@@ -448,7 +342,7 @@
           <label>Website<input name="website" placeholder="yourbrand.com"></label>
         </div>
         <fieldset style="border:0;padding:0;margin:0">
-          <legend style="font-size:13px;font-weight:600;margin-bottom:8px">What are you interested in?</legend>
+          <legend style="font-size:13px;font-weight:500;margin-bottom:8px">What are you interested in?</legend>
           <div class="opts">
             <label><input type="checkbox" name="service" value="Search"> Search</label>
             <label><input type="checkbox" name="service" value="Community and social"> Community &amp; social</label>
@@ -465,10 +359,8 @@
 
 <footer>
   <div class="col foot">
-    <div>
-      <a class="logo" href="#top"><span class="logo-mark"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Crowd<b>Boost</b></span></a>
-      <p>© <span id="yr">2026</span> CrowdBoost. Toronto, Canada.</p>
-    </div>
+    <a class="logo" href="#top"><span class="logo-mark"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Crowd<b>Boost</b></span></a>
+    <span>© <span id="yr">2026</span> CrowdBoost. Toronto, Canada.</span>
     <nav><a href="#services">Services</a><a href="#how">How we work</a><a href="#contact">Contact</a></nav>
   </div>
 </footer>
@@ -487,14 +379,14 @@
 
     // Nav: frosted pill after scrolling, hidden while scrolling down
     const nav = $('.nav'); let lastY = scrollY;
-    const onScroll = () => {
+    const onNav = () => {
       const y = scrollY;
       nav.classList.toggle('scrolled', y > 40);
       if (Math.abs(y - lastY) > 4) { nav.classList.toggle('hide', y > lastY && y > 400 && !l.classList.contains('open')); lastY = y; }
     };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    addEventListener('scroll', onNav, { passive: true }); onNav();
 
-    // Reveal on scroll, and play the mock cards once they're in view
+    // Reveal on scroll, and play the example cards once they're in view
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       e.target.classList.add('in'); e.target.classList.remove('pre');
@@ -504,7 +396,6 @@
     $$('[data-reveal]').forEach(el => io.observe(el));
     $$('.panel').forEach(p => {
       $$('.row', p).forEach((r, i) => r.style.setProperty('--i', i));
-      $$('.bars span', p).forEach((b, i) => b.style.setProperty('--i', i));
       if (!reduce) { p.classList.add('pre'); io.observe(p); }
     });
     function playPanel(p) {
@@ -519,117 +410,33 @@
 
     if (reduce) return;
 
-    // Mock cards: tilt and spotlight follow the cursor
-    if (fine) $$('.panel').forEach(p => {
-      p.addEventListener('pointermove', e => {
-        const [x, y, r] = rel(p, e), u = x / r.width, v = y / r.height;
-        p.style.setProperty('--mx', x + 'px'); p.style.setProperty('--my', y + 'px');
-        p.style.setProperty('--ry', (u - .5) * 6 + 'deg'); p.style.setProperty('--rx', (.5 - v) * 6 + 'deg');
-      });
-      p.addEventListener('pointerleave', () => { p.style.setProperty('--rx', '0deg'); p.style.setProperty('--ry', '0deg'); });
-    });
+    // Hero photo drifts slightly with the cursor and moves slower than the page on scroll
+    const hero = $('.hero'), bg = $('.hero-bg');
+    let px = 0, py = 0, cx = 0, cy = 0, hRaf = 0;
+    const paint = () => {
+      cx += (px - cx) * .08; cy += (py - cy) * .08;
+      const s = Math.min(scrollY, hero.offsetHeight);
+      bg.style.transform = `translate3d(${cx}px, ${cy + s * .25}px, 0)`;
+      hRaf = Math.abs(px - cx) > .1 || Math.abs(py - cy) > .1 ? requestAnimationFrame(paint) : 0;
+    };
+    const kick = () => { if (!hRaf) hRaf = requestAnimationFrame(paint); };
+    if (fine) {
+      hero.addEventListener('pointermove', e => { const [x, y, r] = rel(hero, e); px = (x / r.width - .5) * -24; py = (y / r.height - .5) * -16; kick(); });
+      hero.addEventListener('pointerleave', () => { px = py = 0; kick(); });
+    }
+    addEventListener('scroll', () => { if (scrollY < hero.offsetHeight + 50) kick(); }, { passive: true });
 
-    // Buttons lean toward the cursor
-    if (fine) $$('[data-magnet]').forEach(b => {
-      b.addEventListener('pointermove', e => { const [x, y, r] = rel(b, e); b.style.transform = `translate(${(x - r.width / 2) * .18}px, ${(y - r.height / 2) * .3}px)`; });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    });
+    // Example cards: spotlight follows the cursor
+    if (fine) $$('.panel').forEach(p => p.addEventListener('pointermove', e => {
+      const [x, y] = rel(p, e); p.style.setProperty('--mx', x + 'px'); p.style.setProperty('--my', y + 'px');
+    }));
 
-    // Dark section: dots glow around the cursor
+    // How we work: dots glow around the cursor
     const dark = $('.dark');
     if (fine) {
       dark.addEventListener('pointermove', e => { const [x, y] = rel(dark, e); dark.style.setProperty('--mx', x + 'px'); dark.style.setProperty('--my', y + 'px'); dark.style.setProperty('--glow', 1); });
       dark.addEventListener('pointerleave', () => dark.style.setProperty('--glow', 0));
     }
-
-    // CTA band: glow drifts on its own and eases toward the cursor
-    const band = $('.band'), blob = $('.blob');
-    let tx, ty, bx, by, bOn = false, bRaf = 0;
-    const centre = () => { tx = band.clientWidth / 2; ty = band.clientHeight / 2; };
-    centre(); bx = tx; by = ty;
-    band.addEventListener('pointermove', e => { [tx, ty] = rel(band, e); });
-    band.addEventListener('pointerleave', centre);
-    const bLoop = t => {
-      bx += (tx + Math.sin(t / 2400) * 70 - bx) * .06; by += (ty + Math.cos(t / 3100) * 30 - by) * .06;
-      blob.style.transform = `translate(${bx}px, ${by}px)`;
-      if (bOn) bRaf = requestAnimationFrame(bLoop);
-    };
-    new IntersectionObserver(([e]) => { bOn = e.isIntersecting; cancelAnimationFrame(bRaf); if (bOn) bRaf = requestAnimationFrame(bLoop); }).observe(band);
-
-    // Hero: cursor sheen, click rings and a water ripple over the photo
-    const hero = $('.hero'), cv = $('.hero-gl');
-    hero.addEventListener('pointermove', e => { const [x, y] = rel(hero, e); hero.style.setProperty('--mx', x + 'px'); hero.style.setProperty('--my', y + 'px'); hero.classList.add('hover'); });
-    hero.addEventListener('pointerleave', () => hero.classList.remove('hover'));
-    hero.addEventListener('pointerdown', e => {
-      if (e.target.closest('a, button')) return;
-      const [x, y] = rel(hero, e), s = document.createElement('span');
-      s.className = 'ring'; s.style.left = x + 'px'; s.style.top = y + 'px';
-      hero.appendChild(s); s.addEventListener('animationend', () => s.remove());
-    });
-
-    const gl = cv.getContext('webgl', { antialias: false });
-    if (!gl) return;
-    const N = 12;
-    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
-    const vs = sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');
-    const fs = sh(gl.FRAGMENT_SHADER, `precision mediump float;
-      uniform sampler2D u_img; uniform vec2 u_res, u_off, u_size; uniform float u_dpr, u_time; uniform vec4 u_r[${N}];
-      void main() {
-        vec2 p = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y) / u_dpr;
-        vec2 d = vec2(0.); float shade = 0.;
-        for (int i = 0; i < ${N}; i++) {
-          vec4 r = u_r[i]; float age = u_time - r.z;
-          if (r.w <= 0. || age < 0. || age > 2.6) continue;
-          vec2 v = p - r.xy; float x = length(v) - age * 420.;
-          float w = sin(x * .05) * exp(-x * x / 7000.) * exp(-age * 1.2) * r.w;
-          d += normalize(v + .0001) * w * 18.; shade += w;
-        }
-        vec3 c = texture2D(u_img, clamp((p + d - u_off) / u_size, 0., 1.)).rgb;
-        gl_FragColor = vec4(c * (1. + shade * .14), 1.);
-      }`);
-    if (!vs || !fs) return;
-    const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const aLoc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
-    const U = n => gl.getUniformLocation(pr, n);
-    const uRes = U('u_res'), uOff = U('u_off'), uSize = U('u_size'), uDpr = U('u_dpr'), uTime = U('u_time'), uR = U('u_r[0]');
-    const rip = new Float32Array(N * 4), now = () => performance.now() / 1000;
-    let ri = 0, last = 0, lx = -1e3, ly = -1e3, raf = 0, iw = 1, ih = 1, ready = false, seen = true;
-
-    const draw = () => { if (!ready) return; gl.uniform1f(uTime, now()); gl.uniform4fv(uR, rip); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-    const live = () => { const t = now(); for (let i = 0; i < N; i++) if (rip[i * 4 + 3] > 0 && t - rip[i * 4 + 2] < 2.6) return true; return false; };
-    const loop = () => { draw(); raf = live() && seen ? requestAnimationFrame(loop) : 0; };
-    const add = (x, y, a) => { rip.set([x, y, now(), a], ri * 4); ri = (ri + 1) % N; if (!raf && ready) raf = requestAnimationFrame(loop); };
-    const resize = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 1.5), W = hero.clientWidth, H = hero.clientHeight, s = Math.max(W / iw, H / ih);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
-      gl.uniform2f(uRes, cv.width, cv.height); gl.uniform1f(uDpr, dpr);
-      gl.uniform2f(uSize, iw * s, ih * s); gl.uniform2f(uOff, (W - iw * s) / 2, (H - ih * s) * .4); // matches "center 40% / cover"
-      draw();
-    };
-
-    hero.addEventListener('pointermove', e => {
-      const [x, y] = rel(hero, e), t = performance.now();
-      if (t - last > 70 && Math.hypot(x - lx, y - ly) > 36) { add(x, y, .6); last = t; lx = x; ly = y; }
-    });
-    hero.addEventListener('pointerdown', e => { const [x, y] = rel(hero, e); add(x, y, 1.3); });
-    addEventListener('resize', resize);
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf && live()) raf = requestAnimationFrame(loop); }).observe(hero);
-
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-      iw = img.naturalWidth; ih = img.naturalHeight; ready = true;
-      resize(); cv.classList.add('ready');
-    };
-    img.src = cv.dataset.src;
   })();
 </script>
 </body>
