@@ -1,6 +1,6 @@
 # CrowdBoost
 
-Website for CrowdBoost, an online marketing agency for startups and SaaS (social listening, community engagement, SEO and content, paid social).
+Website for CrowdBoost, an online marketing agency for startups (social listening, community engagement, SEO and content, paid social).
 
 - `index.html`: the one-page site
 - `assets/hero-network.js` draws the interactive network behind the hero headline (no libraries). It pauses when off screen and shows a still frame for visitors who prefer reduced motion
