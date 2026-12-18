@@ -10,15 +10,22 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; font-family: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif; background: #182738; color: #fff; -webkit-font-smoothing: antialiased; }
-    main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 24px; }
-    .logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 36px; color: #fff; text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: -0.03em; }
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { background: #0b0b0c; }
+    body { margin: 0; font-family: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b0b0c; color: #f4f4f5; -webkit-font-smoothing: antialiased; }
+    main { position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 24px; background: radial-gradient(640px circle at 50% 38%, rgba(224,111,71,.1), transparent 65%); }
+    main::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.6px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(circle at 50% 45%, #000, transparent 70%); mask-image: radial-gradient(circle at 50% 45%, #000, transparent 70%); }
+    main > div { position: relative; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 40px; color: #f4f4f5; text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: -0.03em; }
     .logo b { color: #e06f47; font-weight: 600; }
     .logo-mark { width: 30px; height: 30px; border-radius: 50%; background: #e06f47; display: grid; place-items: center; }
     h1 { margin: 0; font-size: clamp(40px, 6vw, 64px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
-    p { margin: 18px auto 32px; max-width: 520px; font-size: 19px; line-height: 1.55; color: rgba(255,255,255,.78); }
-    .btn { display: inline-flex; padding: 13px 24px; border-radius: 999px; background: #e06f47; color: #182738; font-weight: 500; font-size: 16px; text-decoration: none; transition: background .15s; }
+    p { margin: 20px auto 36px; max-width: 520px; font-size: 19px; line-height: 1.55; color: #a1a1aa; }
+    .btn { display: inline-flex; padding: 13px 24px; border-radius: 999px; background: #e06f47; color: #0b0b0c; font-weight: 500; font-size: 16px; text-decoration: none; transition: background .15s; }
     .btn:hover { background: #e98560; }
+    a:focus-visible { outline: 2px solid #e06f47; outline-offset: 3px; border-radius: 999px; }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
   </style>
 </head>
 <body>
