@@ -1,10 +1,10 @@
-﻿# CrowdBoost
+# CrowdBoost
 
-Website for CrowdBoost, a marketing agency (search, community and social, reputation).
+Website for CrowdBoost, an online marketing agency for startups and SaaS (social listening, community engagement, SEO and content, paid social).
 
 - `index.html`: the one-page site
-- Hero photo (city at night by Ahnaf Piash) is loaded from Unsplash under the free Unsplash licence and credited on the page
-- All motion (photo drift, glows, card animations, scroll reveals) is switched off for visitors who set "reduce motion" in their system settings
+- `assets/hero-network.js` draws the interactive network behind the hero headline (no libraries). It pauses when off screen and shows a still frame for visitors who prefer reduced motion
+- All motion (hero network, glows, card animations, scroll reveals) is switched off for visitors who set "reduce motion" in their system settings
 - `thanks.html`: shown after the contact form is sent
 - `404.html`: not-found page
 
