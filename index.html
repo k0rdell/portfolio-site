@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CrowdBoost | Online marketing agency</title>
-  <meta name="description" content="CrowdBoost is an online marketing agency. We follow what people say about your brand online and help you take part in those conversations.">
-  <meta property="og:title" content="CrowdBoost | Online marketing agency">
-  <meta property="og:description" content="We follow what people say about your brand online and help you take part in those conversations.">
+  <title>CrowdBoost | Social listening, community and SEO for startups and SaaS</title>
+  <meta name="description" content="CrowdBoost is an online marketing agency for startups and SaaS. Social listening, community engagement, SEO and paid social on Reddit, X, Instagram and the web.">
+  <meta property="og:title" content="CrowdBoost | Online marketing for startups and SaaS">
+  <meta property="og:description" content="Social listening, community engagement, SEO and paid social on Reddit, X, Instagram and the web.">
   <meta name="theme-color" content="#182738">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23e06f47'/><path d='M11 21L21 11M13 11h8v8' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
@@ -98,14 +98,22 @@
 
     /* SERVICES */
     .services { background: var(--cream); }
-    .cards { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cards { margin-top: 56px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; padding: 28px; background: var(--white); transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -40px rgba(24,39,56,.35); border-color: #e3d6cd; }
     .card-top { display: flex; align-items: center; gap: 12px; }
     .card h3 { font-size: 23px; margin: 20px 0 10px; letter-spacing: -0.025em; line-height: 1.15; }
     .card p { color: var(--text-2); font-size: 16px; }
+    .card ul { margin: 16px 0 24px; padding: 0; list-style: none; color: var(--text-2); font-size: 15px; }
+    .card li { position: relative; padding: 3px 0 3px 20px; }
+    .card li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .card .panel { margin-top: auto; }
-    .card p + .panel { margin-top: 24px; }
+
+    /* Platforms strip under the hero */
+    .platforms { padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .platforms .col { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 30px; }
+    .platforms .k { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); margin-right: 6px; }
+    .platforms b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--navy); opacity: .72; }
 
     .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--cream); color: var(--accent-ink); display: grid; place-items: center; flex: none; transition: background .3s, color .3s; }
     .card:hover .ico { background: var(--accent); color: var(--white); }
@@ -118,11 +126,12 @@
     .typing circle:nth-child(2) { animation-delay: .15s !important; }
     .typing circle:nth-child(3) { animation-delay: .3s !important; }
     @keyframes typing { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-1.8px); } }
-    .chk { stroke-dasharray: 12; stroke-dashoffset: 0; }
-    .card.in .chk { animation: draw .7s .5s ease both; }
-    .card:hover .chk { animation: draw2 .6s ease both; }
-    @keyframes draw { from { stroke-dashoffset: 12; } }
-    @keyframes draw2 { from { stroke-dashoffset: 12; } }
+    .bell { transform-box: fill-box; transform-origin: 50% 0; }
+    .card:hover .bell { animation: ring .9s ease; }
+    @keyframes ring { 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
+    .tgt circle:first-child { transform-box: fill-box; transform-origin: center; }
+    .card:hover .tgt circle:first-child { animation: aim 1.2s ease-in-out infinite; }
+    @keyframes aim { 50% { transform: scale(.82); } }
 
     /* Example product cards */
     .panel { position: relative; overflow: hidden; background: var(--navy); color: #e8edf3; border-radius: 10px; padding: 16px; font-size: 12.5px; line-height: 1.45; }
@@ -185,9 +194,21 @@
     .grow path:nth-child(2) { animation-delay: .08s !important; }
     .grow path:nth-child(3) { animation-delay: .16s !important; }
     @keyframes grow { from { transform: scaleY(.15); } }
-    .terms { margin-top: 64px; padding-top: 28px; border-top: 1px solid #2e4259; display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 15px; color: rgba(255,255,255,.78); }
-    .terms span { display: inline-flex; align-items: center; gap: 10px; }
-    .terms svg { color: var(--accent); flex: none; }
+    .rules { margin-top: 64px; padding-top: 32px; border-top: 1px solid #2e4259; }
+    .rules h3 { font-size: 21px; letter-spacing: -0.02em; }
+    .rules ul { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; font-size: 16px; color: rgba(255,255,255,.82); }
+    .rules li { display: flex; gap: 12px; align-items: flex-start; }
+    .rules svg { color: var(--accent); flex: none; margin-top: 4px; }
+
+    /* FAQ */
+    .faq { max-width: 860px; margin-top: 40px; border-top: 1px solid var(--line); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; position: relative; padding: 22px 48px 22px 0; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: linear-gradient(var(--accent), var(--accent)) center / 14px 2px no-repeat, linear-gradient(var(--accent), var(--accent)) center / 2px 14px no-repeat; transition: transform .3s var(--ease); }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq summary:hover { color: var(--accent-ink); }
+    .faq details p { padding: 0 48px 24px 0; color: var(--text-2); max-width: 720px; }
 
     /* CONTACT */
     .contact { background: var(--cream); }
@@ -237,7 +258,7 @@
       .burger { display: block; }
       .hero::before { background: linear-gradient(0deg, rgba(24,39,56,.94) 10%, rgba(24,39,56,.62)); }
       .hero-in { padding-top: 120px; padding-bottom: 72px; }
-      .steps, .two { grid-template-columns: 1fr; }
+      .steps, .two, .rules ul { grid-template-columns: 1fr; }
       .step { border-left: 0 !important; padding-left: 0 !important; }
       .card, form { padding: 22px; }
       .foot nav a { margin: 0 22px 0 0; }
@@ -254,6 +275,7 @@
     <nav class="nav-links" id="links">
       <a href="#services">Services</a>
       <a href="#how">How we work</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a class="btn btn-acc" href="#contact">Book a call</a>
     </nav>
@@ -266,7 +288,7 @@
     <div class="hero-bg" aria-hidden="true"><div class="hero-img"></div></div>
     <div class="col hero-in">
       <h1>Be the brand people <em>recommend</em>.</h1>
-      <p class="sub">CrowdBoost is an online marketing agency. We follow what people say about your brand and your category online, and help you take part in those conversations from your own accounts.</p>
+      <p class="sub">CrowdBoost is an online marketing agency for startups and SaaS companies. We track what people say about your product on Reddit, X, Instagram and across the web, and help you take part in those conversations from your own accounts.</p>
       <div class="ctas">
         <a class="btn btn-acc" href="#contact">Book a call <span class="arr"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a class="btn btn-ghost" href="#services">Our services</a>
@@ -275,44 +297,82 @@
     <a class="credit" href="https://unsplash.com/photos/a-view-of-a-city-at-night-from-the-top-of-a-building-9v1hBRcwCa8" rel="noopener">Photo: Ahnaf Piash / Unsplash</a>
   </section>
 
+  <div class="platforms" aria-label="Platforms we work on">
+    <div class="col">
+      <span class="k">Where we work</span>
+      <b>Reddit</b><b>X</b><b>Instagram</b><b>Facebook</b><b>Google Search</b><b>Forums &amp; review sites</b>
+    </div>
+  </div>
+
   <section class="services" id="services">
     <div class="col">
       <div data-reveal>
         <h2>What we do</h2>
-        <p class="lead">Search, social and reputation work, run by one small team. Take one service or all three.</p>
+        <p class="lead">Four services for startups and SaaS teams. Take one, or combine them into a single plan.</p>
       </div>
       <div class="cards">
 
         <article class="card" data-reveal>
-          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lens"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></svg></span><span class="label">Search</span></div>
-          <h3>Rank for the questions buyers ask.</h3>
-          <p>We find the searches people make right before they choose, then write and improve the pages that answer them.</p>
-          <div class="panel" aria-label="Example search tracker">
-            <div class="p-head"><strong>Target searches</strong><span>Example</span></div>
-            <div class="row"><span>best standing desk for small spaces<small>Position <b data-count-from="18" data-count-to="3">3</b>, up from 18</small></span><span class="chip ok">Ranking</span></div>
-            <div class="row"><span>standing desk vs desk converter<small>New page this month</small></span><span class="chip acc">In progress</span></div>
+          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="bell"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></svg></span><span class="label">Social listening</span></div>
+          <h3>Know what people say about you.</h3>
+          <p>We track your product, your competitors and the problems you solve across Reddit, X, Instagram, forums and review sites.</p>
+          <ul>
+            <li>Keyword and competitor tracking, set up for you</li>
+            <li>Alerts when a thread or post needs a response</li>
+            <li>Conversations where your product is a genuine fit, flagged for you</li>
+          </ul>
+          <div class="panel" aria-label="Example alerts">
+            <div class="p-head"><strong>New mentions</strong><span>Example</span></div>
+            <div class="row"><span>“Anyone know a simpler alternative to spreadsheets for invoicing?”<small>Reddit thread, 38 comments in 1h</small></span><span class="chip acc" data-next="Replied" data-next-class="ok" data-delay="3000">Opportunity</span></div>
+            <div class="row"><span>Complaint about a billing error<small>Post on X, 12 replies</small></span><span class="chip bad" data-next="Handled" data-next-class="ok" data-delay="2200">Needs reply</span></div>
           </div>
         </article>
 
         <article class="card" data-reveal style="--d:100ms">
-          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="back" d="M8 6V5a2.5 2.5 0 0 1 2.5-2.5h8A2.5 2.5 0 0 1 21 5v5a2.5 2.5 0 0 1-2.5 2.5H18v2.5l-2.5-2.5"/><path d="M3 10.5A2.5 2.5 0 0 1 5.5 8h8a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3A2.5 2.5 0 0 1 3 15.5z"/><g class="typing" fill="currentColor" stroke="none"><circle cx="6.8" cy="13" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="12.2" cy="13" r="1"/></g></svg></span><span class="label">Community &amp; social</span></div>
-          <h3>Join the conversations about your category.</h3>
-          <p>We find where your customers ask for advice and take part from your brand's accounts, with posts, replies and Q&amp;As you approve.</p>
+          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="back" d="M8 6V5a2.5 2.5 0 0 1 2.5-2.5h8A2.5 2.5 0 0 1 21 5v5a2.5 2.5 0 0 1-2.5 2.5H18v2.5l-2.5-2.5"/><path d="M3 10.5A2.5 2.5 0 0 1 5.5 8h8a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3A2.5 2.5 0 0 1 3 15.5z"/><g class="typing" fill="currentColor" stroke="none"><circle cx="6.8" cy="13" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="12.2" cy="13" r="1"/></g></svg></span><span class="label">Community engagement</span></div>
+          <h3>Join the conversation as yourselves.</h3>
+          <p>We write and publish posts and replies from your brand's own, clearly identified accounts, once you've approved them.</p>
+          <ul>
+            <li>Helpful replies in threads where people ask for recommendations</li>
+            <li>Founder AMAs, Q&amp;As and community events</li>
+            <li>Posts written for each platform's norms and rules</li>
+          </ul>
           <div class="panel" aria-label="Example content calendar">
             <div class="p-head"><strong>This week</strong><span>Example</span></div>
-            <div class="row"><span>Founder Q&amp;A<small>Community forum, Tuesday</small></span><span class="chip ok">Approved</span></div>
-            <div class="row"><span>“3 mistakes first-time buyers make”<small>Short video, Thursday</small></span><span class="chip acc" data-next="Scheduled" data-next-class="ok" data-delay="2200">Editing</span></div>
+            <div class="row"><span>Founder AMA<small>Reddit, Tuesday</small></span><span class="chip ok">Approved</span></div>
+            <div class="row"><span>“How we cut our customers' onboarding time in half”<small>Thread on X, Thursday</small></span><span class="chip acc" data-next="Scheduled" data-next-class="ok" data-delay="2200">Editing</span></div>
           </div>
         </article>
 
-        <article class="card" data-reveal style="--d:200ms">
-          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7 2.7v5.6c0 4.4-3 8.1-7 9.4-4-1.3-7-5-7-9.4V5.5z"/><path class="chk" d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg></span><span class="label">Reputation</span></div>
-          <h3>Know what's being said, and respond well.</h3>
-          <p>We monitor mentions of your brand and competitors, flag complaints early, and draft replies for your approval.</p>
-          <div class="panel" aria-label="Example alert">
-            <div class="p-head"><strong>New mention</strong><span>14 min ago</span></div>
-            <div class="row"><span>“Has anyone else had this problem with their order?”<small>Forum post, 38 reactions in 1h</small></span><span class="chip bad" data-next="Replied" data-next-class="ok" data-delay="3000">Needs reply</span></div>
-            <div class="row"><span>Reply drafted for your approval<small>From your brand account</small></span><span class="chip acc" data-next="Approved" data-next-class="ok" data-delay="2000">Ready</span></div>
+        <article class="card" data-reveal>
+          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lens"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></svg></span><span class="label">SEO &amp; content</span></div>
+          <h3>Rank for the searches that lead to sign-ups.</h3>
+          <p>We research what your buyers search for, then write and improve the pages and articles that answer them.</p>
+          <ul>
+            <li>Keyword and competitor research</li>
+            <li>Landing pages, comparison pages and articles</li>
+            <li>On-page SEO fixes and monthly ranking tracking</li>
+          </ul>
+          <div class="panel" aria-label="Example search tracker">
+            <div class="p-head"><strong>Target searches</strong><span>Example</span></div>
+            <div class="row"><span>best invoicing software for freelancers<small>Position <b data-count-from="18" data-count-to="3">3</b>, up from 18</small></span><span class="chip ok">Ranking</span></div>
+            <div class="row"><span>invoicing software vs spreadsheets<small>New page this month</small></span><span class="chip acc">In progress</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-reveal style="--d:100ms">
+          <div class="card-top"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="tgt"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></g></svg></span><span class="label">Paid social</span></div>
+          <h3>Ads on the platforms your buyers use.</h3>
+          <p>We plan, launch and manage paid campaigns on Reddit Ads, Meta (Facebook and Instagram) and X.</p>
+          <ul>
+            <li>Audience and targeting setup</li>
+            <li>Ad copy and creative testing</li>
+            <li>Ongoing budget and performance management</li>
+          </ul>
+          <div class="panel" aria-label="Example campaigns">
+            <div class="p-head"><strong>Campaigns</strong><span>Example</span></div>
+            <div class="row"><span>Free trial, developers<small>Reddit Ads, conversation placement</small></span><span class="chip ok">Live</span></div>
+            <div class="row"><span>Retargeting, site visitors<small>Meta, Instagram feed</small></span><span class="chip acc" data-next="Live" data-next-class="ok" data-delay="2600">In review</span></div>
           </div>
         </article>
 
@@ -330,19 +390,19 @@
         <figure class="quote big" data-reveal>
           <svg width="30" height="24" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M0 24V14.4C0 6.6 4.3 1.6 12 0l1.5 3.4C9 5 6.8 8 6.6 11.6H12V24H0zm17.6 0V14.4c0-7.8 4.3-12.8 12-14.4L31 3.4c-4.5 1.6-6.7 4.6-6.9 8.2h5.4V24H17.6z"/></svg>
           <blockquote><span class="ph">Your strongest quote. One to three sentences about a specific change, ideally with a number the client is happy to share.</span></blockquote>
-          <figcaption><span class="avatar">AB</span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">Reputation</span></figcaption>
+          <figcaption><span class="avatar">AB</span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">Social listening</span></figcaption>
         </figure>
 
         <figure class="quote" data-reveal>
           <svg width="22" height="18" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M0 24V14.4C0 6.6 4.3 1.6 12 0l1.5 3.4C9 5 6.8 8 6.6 11.6H12V24H0zm17.6 0V14.4c0-7.8 4.3-12.8 12-14.4L31 3.4c-4.5 1.6-6.7 4.6-6.9 8.2h5.4V24H17.6z"/></svg>
           <blockquote><span class="ph">Second quote, about a different service or what it's like to work with you.</span></blockquote>
-          <figcaption><span class="avatar">CD</span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">Search</span></figcaption>
+          <figcaption><span class="avatar">CD</span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">SEO &amp; content</span></figcaption>
         </figure>
 
         <figure class="quote" data-reveal style="--d:100ms">
           <svg width="22" height="18" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M0 24V14.4C0 6.6 4.3 1.6 12 0l1.5 3.4C9 5 6.8 8 6.6 11.6H12V24H0zm17.6 0V14.4c0-7.8 4.3-12.8 12-14.4L31 3.4c-4.5 1.6-6.7 4.6-6.9 8.2h5.4V24H17.6z"/></svg>
           <blockquote><span class="ph">Third quote, from a different kind of client if you have one.</span></blockquote>
-          <figcaption><span class="avatar">EF</span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">Community &amp; social</span></figcaption>
+          <figcaption><span class="avatar">EF</span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">Community engagement</span></figcaption>
         </figure>
 
       </div>
@@ -357,15 +417,53 @@
         <p class="lead">Nothing is published under your name until you've approved it.</p>
       </div>
       <div class="steps">
-        <div class="step" data-reveal><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="eq"><path d="M5 10v4"/><path d="M8.5 7v10"/><path d="M12 4v16"/><path d="M15.5 8v8"/><path d="M19 10.5v3"/></g></svg></span><h3>Audit</h3><p>Where you rank, what people say about you, and which channels your customers use.</p></div>
-        <div class="step" data-reveal style="--d:100ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="18" r="2"/><path class="route" d="M7.5 18H13a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5.5" stroke-dasharray="2.5 2.5"/><circle cx="18.5" cy="6" r="2"/></svg></span><h3>Plan</h3><p>A 90-day plan with goals, channels and a content calendar.</p></div>
-        <div class="step" data-reveal style="--d:200ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="fly"><path d="M7 17L17 7M9 7h8v8"/></g></svg></span><h3>Publish</h3><p>We write, post and reply once you've signed off.</p></div>
-        <div class="step" data-reveal style="--d:300ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17" opacity=".45"/><g class="grow"><path d="M7 18v-5"/><path d="M12 18V9"/><path d="M17 18V5"/></g></svg></span><h3>Report</h3><p>Monthly results against the plan's goals, and what changes next.</p></div>
+        <div class="step" data-reveal><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="eq"><path d="M5 10v4"/><path d="M8.5 7v10"/><path d="M12 4v16"/><path d="M15.5 8v8"/><path d="M19 10.5v3"/></g></svg></span><h3>Audit</h3><p>We review your search rankings, what people say about you, and the communities where your buyers spend time.</p></div>
+        <div class="step" data-reveal style="--d:100ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="18" r="2"/><path class="route" d="M7.5 18H13a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5.5" stroke-dasharray="2.5 2.5"/><circle cx="18.5" cy="6" r="2"/></svg></span><h3>Plan</h3><p>A 90-day plan with goals, platforms, a content calendar and an ad budget.</p></div>
+        <div class="step" data-reveal style="--d:200ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="fly"><path d="M7 17L17 7M9 7h8v8"/></g></svg></span><h3>Publish</h3><p>We write, post, reply and run ads once you've signed off.</p></div>
+        <div class="step" data-reveal style="--d:300ms"><span class="sico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17" opacity=".45"/><g class="grow"><path d="M7 18v-5"/><path d="M12 18V9"/><path d="M17 18V5"/></g></svg></span><h3>Report</h3><p>A monthly report on mentions, sentiment, engagement, rankings and ad results, with next steps.</p></div>
       </div>
-      <div class="terms" data-reveal>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Month-to-month after onboarding</span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The people on your first call do the work</span>
-        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly reports written for non-marketers</span>
+      <div class="rules" data-reveal>
+        <h3>Our rules</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>We only post from your brand's own, clearly identified accounts.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>We follow each platform's and each community's rules on promotion.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No fake accounts, paid posters or bought engagement.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nothing goes live without your approval.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="col">
+      <div data-reveal>
+        <h2>Questions</h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details>
+          <summary>Which platforms do you work on?</summary>
+          <p>Reddit, X, Instagram and Facebook, plus Google search, niche forums and review sites. We'll recommend where to focus based on where your buyers actually spend time.</p>
+        </details>
+        <details>
+          <summary>Will you post as customers or from anonymous accounts?</summary>
+          <p>No. Everything we publish comes from your brand's own accounts, clearly identified as your company. We follow each platform's rules on promotion and disclosure.</p>
+        </details>
+        <details>
+          <summary>Do we approve everything?</summary>
+          <p>Yes. Every post, reply, page and ad is approved by you before it goes live.</p>
+        </details>
+        <details>
+          <summary>What's in the monthly report?</summary>
+          <p>Mentions and sentiment, engagement on what we published, search rankings and ad results, plus what we'll change next month.</p>
+        </details>
+        <details>
+          <summary>Who do you work with?</summary>
+          <p>Mostly startups and SaaS companies. If you sell something else online, get in touch and we'll tell you honestly whether we're a good fit.</p>
+        </details>
+        <details>
+          <summary>How long is the contract?</summary>
+          <p>Month-to-month after onboarding.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -393,9 +491,10 @@
         <fieldset style="border:0;padding:0;margin:0">
           <legend style="font-size:13px;font-weight:500;margin-bottom:8px">What are you interested in?</legend>
           <div class="opts">
-            <label><input type="checkbox" name="service" value="Search"> Search</label>
-            <label><input type="checkbox" name="service" value="Community and social"> Community &amp; social</label>
-            <label><input type="checkbox" name="service" value="Reputation"> Reputation</label>
+            <label><input type="checkbox" name="service" value="Social listening"> Social listening</label>
+            <label><input type="checkbox" name="service" value="Community engagement"> Community engagement</label>
+            <label><input type="checkbox" name="service" value="SEO and content"> SEO &amp; content</label>
+            <label><input type="checkbox" name="service" value="Paid social"> Paid social</label>
             <label><input type="checkbox" name="service" value="Not sure"> Not sure yet</label>
           </div>
         </fieldset>
@@ -410,7 +509,7 @@
 <footer>
   <div class="col foot">
     <a class="logo" href="#top"><span class="logo-mark"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Crowd<b>Boost</b></span></a>
-    <nav><a href="#services">Services</a><a href="#how">How we work</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#services">Services</a><a href="#how">How we work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   </div>
   <div class="col legal">
     <span>© <span id="yr">2026</span> CrowdBoost. All rights reserved.</span>
