@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CrowdBoost | Social listening, community and SEO for startups</title>
-  <meta name="description" content="CrowdBoost is an online marketing agency for startups and fintech companies. Social listening, community engagement, SEO and paid social on Reddit, X, Instagram and the web.">
-  <meta property="og:title" content="CrowdBoost | Online marketing for startups">
-  <meta property="og:description" content="Social listening, community engagement, SEO and paid social on Reddit, X, Instagram and the web.">
+  <title>CrowdBoost | Social listening, community and SEO for startups and fintech companies</title>
+  <meta name="description" content="CrowdBoost is an online marketing agency for startups and fintech companies. Social listening, community engagement, SEO and paid social on Reddit, X, Instagram, Facebook and the web.">
+  <meta property="og:title" content="CrowdBoost | Online marketing for startups and fintech companies">
+  <meta property="og:description" content="Social listening, community engagement, SEO and paid social on Reddit, X, Instagram, Facebook and the web.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CrowdBoost">
   <meta property="og:image" content="assets/og-image.png">
@@ -14,12 +14,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="CrowdBoost: Be the brand people recommend.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CrowdBoost | Online marketing for startups">
-  <meta name="twitter:description" content="Social listening, community engagement, SEO and paid social on Reddit, X, Instagram and the web.">
+  <meta name="twitter:title" content="CrowdBoost | Online marketing for startups and fintech companies">
+  <meta name="twitter:description" content="Social listening, community engagement, SEO and paid social on Reddit, X, Instagram, Facebook and the web.">
   <meta name="twitter:image" content="assets/og-image.png">
   <meta name="theme-color" content="#0b0b0c">
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23e06f47'/><path d='M11 21L21 11M13 11h8v8' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -75,6 +75,7 @@
     /* NAV: transparent over the hero, then a frosted pill that hides on scroll down */
     .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; color: var(--text); transition: transform .4s var(--ease); }
     .nav.hide { transform: translateY(-110%); }
+    .nav:focus-within { transform: none; }
     .nav-in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 28px; height: 80px; display: flex; align-items: center; justify-content: space-between; border: 1px solid transparent; border-radius: 999px; transition: height .35s var(--ease), max-width .35s var(--ease), margin .35s var(--ease), padding .35s var(--ease), background .35s, border-color .35s, box-shadow .35s; }
     .nav.scrolled .nav-in { width: calc(100% - 24px); max-width: 1120px; height: 60px; margin-top: 12px; padding: 0 10px 0 18px; background: rgba(23,23,26,.72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border-color: rgba(255,255,255,.09); box-shadow: 0 18px 40px -24px rgba(0,0,0,.8); }
     .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: -0.03em; }
@@ -225,7 +226,8 @@
     form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 32px; display: grid; gap: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.03); }
     form a { color: var(--accent); text-underline-offset: 3px; }
     label { display: grid; gap: 8px; font-size: 13px; font-weight: 500; color: #d4d4d8; }
-    input, select, textarea { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--bg); color: var(--text); transition: border-color .15s; }
+    .opt { font-weight: 400; color: var(--text-3); }
+    input, select, textarea { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #6b6b73; border-radius: var(--r-sm); background: var(--bg); color: var(--text); transition: border-color .15s; }
     input::placeholder, textarea::placeholder { color: var(--text-3); }
     input:hover, textarea:hover { border-color: #4a4a52; }
     input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
@@ -233,8 +235,8 @@
     legend { color: #d4d4d8; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .opts { display: flex; flex-wrap: wrap; gap: 8px; }
-    .opts label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; color: var(--text-2); background: var(--bg); border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-    .opts label:hover { border-color: #5a5a62; color: var(--text); }
+    .opts label { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; color: var(--text-2); background: var(--bg); border: 1px solid #5a5a62; border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .opts label:hover { border-color: #8a8a93; color: var(--text); }
     .opts label:has(input:checked) { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
     .opts input { accent-color: var(--accent); margin: 0; }
     form .btn { margin-top: 4px; }
@@ -309,7 +311,7 @@
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="CrowdBoost home"><span class="logo-mark"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Crowd<b>Boost</b></span></a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="links">Menu</button>
-    <nav class="nav-links" id="links">
+    <nav class="nav-links" id="links" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#how">How we work</a>
       <a href="#faq">FAQ</a>
@@ -344,7 +346,7 @@
     <div class="col">
       <div data-reveal>
         <h2>What we do</h2>
-        <p class="lead">Four services for startups and growing companies. Take one, or combine them into a single plan.</p>
+        <p class="lead">Four services for startups and fintech companies. Take one, or combine them into a single plan.</p>
       </div>
       <div class="cards">
 
@@ -359,7 +361,7 @@
           </ul>
           <div class="panel" aria-label="Example alerts">
             <div class="p-head"><strong>New mentions</strong><span>Example</span></div>
-            <div class="row"><span>“Anyone know a simpler alternative to spreadsheets for invoicing?”<small>Reddit thread, 38 comments in 1h</small></span><span class="chip acc" data-next="Replied" data-next-class="ok" data-delay="3000">Opportunity</span></div>
+            <div class="row"><span>“Anyone know a budgeting app that actually syncs with my bank?”<small>Reddit thread, 38 comments in 1h</small></span><span class="chip acc" data-next="Replied" data-next-class="ok" data-delay="3000">Opportunity</span></div>
             <div class="row"><span>Complaint about a billing error<small>Post on X, 12 replies</small></span><span class="chip bad" data-next="Handled" data-next-class="ok" data-delay="2200">Needs reply</span></div>
           </div>
         </article>
@@ -426,19 +428,19 @@
         <figure class="quote big" data-reveal>
           <svg width="30" height="24" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M0 24V14.4C0 6.6 4.3 1.6 12 0l1.5 3.4C9 5 6.8 8 6.6 11.6H12V24H0zm17.6 0V14.4c0-7.8 4.3-12.8 12-14.4L31 3.4c-4.5 1.6-6.7 4.6-6.9 8.2h5.4V24H17.6z"/></svg>
           <blockquote><span class="ph">Your strongest quote. One to three sentences about a specific change, ideally with a number the client is happy to share.</span></blockquote>
-          <figcaption><span class="avatar">AB</span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">Social listening</span></figcaption>
+          <figcaption><span class="avatar"><span class="ph">AB</span></span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">Social listening</span></figcaption>
         </figure>
 
         <figure class="quote" data-reveal>
           <svg width="22" height="18" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M0 24V14.4C0 6.6 4.3 1.6 12 0l1.5 3.4C9 5 6.8 8 6.6 11.6H12V24H0zm17.6 0V14.4c0-7.8 4.3-12.8 12-14.4L31 3.4c-4.5 1.6-6.7 4.6-6.9 8.2h5.4V24H17.6z"/></svg>
           <blockquote><span class="ph">Second quote, about a different service or what it's like to work with you.</span></blockquote>
-          <figcaption><span class="avatar">CD</span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">SEO &amp; content</span></figcaption>
+          <figcaption><span class="avatar"><span class="ph">CD</span></span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">SEO &amp; content</span></figcaption>
         </figure>
 
         <figure class="quote" data-reveal style="--d:100ms">
           <svg width="22" height="18" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M0 24V14.4C0 6.6 4.3 1.6 12 0l1.5 3.4C9 5 6.8 8 6.6 11.6H12V24H0zm17.6 0V14.4c0-7.8 4.3-12.8 12-14.4L31 3.4c-4.5 1.6-6.7 4.6-6.9 8.2h5.4V24H17.6z"/></svg>
           <blockquote><span class="ph">Third quote, from a different kind of client if you have one.</span></blockquote>
-          <figcaption><span class="avatar">EF</span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">Community engagement</span></figcaption>
+          <figcaption><span class="avatar"><span class="ph">EF</span></span><span><span class="ph">Client name</span><small><span class="ph">Role, Company</span></small></span><span class="label">Community engagement</span></figcaption>
         </figure>
 
       </div>
@@ -521,20 +523,20 @@
           <label>Work email<input type="email" name="email" required autocomplete="email"></label>
         </div>
         <div class="two">
-          <label>Company<input name="company" autocomplete="organization"></label>
-          <label>Website<input name="website" placeholder="yourbrand.com"></label>
+          <label><span>Company <span class="opt">(optional)</span></span><input name="company" autocomplete="organization"></label>
+          <label><span>Website <span class="opt">(optional)</span></span><input name="website" placeholder="yourbrand.com"></label>
         </div>
         <fieldset style="border:0;padding:0;margin:0">
           <legend style="font-size:13px;font-weight:500;margin-bottom:8px">What are you interested in?</legend>
           <div class="opts">
-            <label><input type="checkbox" name="service" value="Social listening"> Social listening</label>
-            <label><input type="checkbox" name="service" value="Community engagement"> Community engagement</label>
-            <label><input type="checkbox" name="service" value="SEO and content"> SEO &amp; content</label>
-            <label><input type="checkbox" name="service" value="Paid social"> Paid social</label>
-            <label><input type="checkbox" name="service" value="Not sure"> Not sure yet</label>
+            <label><input type="checkbox" name="service[]" value="Social listening"> Social listening</label>
+            <label><input type="checkbox" name="service[]" value="Community engagement"> Community engagement</label>
+            <label><input type="checkbox" name="service[]" value="SEO and content"> SEO &amp; content</label>
+            <label><input type="checkbox" name="service[]" value="Paid social"> Paid social</label>
+            <label><input type="checkbox" name="service[]" value="Not sure"> Not sure yet</label>
           </div>
         </fieldset>
-        <label>What are you hoping to achieve?<textarea name="message"></textarea></label>
+        <label><span>What are you hoping to achieve? <span class="opt">(optional)</span></span><textarea name="message"></textarea></label>
         <button class="btn btn-acc" type="submit">Send message</button>
         <p style="font-size:13px;color:var(--text-3)">We only use these details to reply to you. See our <a href="/privacy.html">privacy policy</a>.</p>
       </form>
@@ -545,7 +547,7 @@
 <footer>
   <div class="col foot">
     <a class="logo" href="#top"><span class="logo-mark"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Crowd<b>Boost</b></span></a>
-    <nav><a href="#services">Services</a><a href="#how">How we work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#how">How we work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   </div>
   <div class="col legal">
     <span>© <span id="yr">2026</span> CrowdBoost. All rights reserved.</span>
@@ -556,8 +558,10 @@
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
   const b = document.getElementById('burger'), l = document.getElementById('links');
-  b.addEventListener('click', () => { const o = l.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
-  l.querySelectorAll('a').forEach(a => a.addEventListener('click', () => l.classList.remove('open')));
+  const setMenu = o => { l.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Close' : 'Menu'; };
+  b.addEventListener('click', () => setMenu(!l.classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && l.classList.contains('open')) { setMenu(false); b.focus(); } });
+  l.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   (() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

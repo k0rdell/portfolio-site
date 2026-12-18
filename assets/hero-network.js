@@ -366,7 +366,28 @@
       var o = this.chips[i].node;
       if (o === n || (Math.abs(o.px - n.px) < 220 && Math.abs(o.py - n.py) < 70)) return false;
     }
+    // Keep chips clear of the hero text: the chip can sit either side of the
+    // node, so test a box covering both, padded for the node's drift.
+    var boxes = this.textBoxes(), pad = 24;
+    var l = n.px - 14 - 180, r = n.px + 14 + 180, t = n.py - 48, b = n.py + 8;
+    for (var k = 0; k < boxes.length; k++) {
+      var bx = boxes[k];
+      if (l < bx.r + pad && r > bx.l - pad && t < bx.b + pad && b > bx.t - pad) return false;
+    }
     return true;
+  };
+
+  // Headline, sub line and buttons in canvas coordinates, refreshed at most twice a second.
+  Network.prototype.textBoxes = function () {
+    var now = performance.now();
+    if (this._boxes && now - this._boxesAt < 500) return this._boxes;
+    var cr = this.canvas.getBoundingClientRect(), els = this.parent.querySelectorAll('h1, .sub, .ctas > *'), out = [];
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i].getBoundingClientRect();
+      out.push({ l: e.left - cr.left, r: e.right - cr.left, t: e.top - cr.top, b: e.bottom - cr.top });
+    }
+    this._boxes = out; this._boxesAt = now;
+    return out;
   };
 
   Network.prototype.autoPing = function () {
