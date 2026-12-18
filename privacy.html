@@ -27,8 +27,10 @@
     li { margin-bottom: 6px; }
     strong { color: #182738; font-weight: 600; }
     .ph { background: #fde68a; outline: 1px dashed #b88a00; padding: 0 4px; border-radius: 3px; color: #5c4600; }
-    footer { background: #182738; color: rgba(255,255,255,.62); font-size: 14px; }
-    footer .bar { height: auto; padding-top: 32px; padding-bottom: 32px; }
+    footer { background: #182738; color: rgba(255,255,255,.5); font-size: 13px; }
+    footer .bar { height: auto; padding-top: 28px; padding-bottom: 28px; flex-wrap: wrap; gap: 12px 24px; }
+    footer a { margin-left: 20px; color: rgba(255,255,255,.62); text-underline-offset: 3px; }
+    footer a:hover, footer a[aria-current] { color: #fff; }
   </style>
 </head>
 <body>
@@ -96,7 +98,10 @@
 </main>
 
 <footer>
-  <div class="bar">© 2026 CrowdBoost.</div>
+  <div class="bar">
+    <span>© 2026 CrowdBoost. All rights reserved.</span>
+    <nav aria-label="Legal"><a href="/privacy.html" aria-current="page">Privacy policy</a><a href="/terms.html">Terms of use</a></nav>
+  </div>
 </footer>
 </body>
 </html>
